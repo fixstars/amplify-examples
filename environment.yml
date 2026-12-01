@@ -2,7 +2,7 @@ name: quantum-demo
 channels:
   - conda-forge
 dependencies:
-  - python=3.13
+  - python=3.11
   - appmode
   - traitlets<5.10.0
   - pip
