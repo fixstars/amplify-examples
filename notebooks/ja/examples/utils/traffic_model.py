@@ -10,7 +10,7 @@ import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from IPython.core.display import display
+from IPython.display import display
 from matplotlib.animation import FuncAnimation
 
 # モデルパラメータ（定数）
@@ -987,7 +987,7 @@ class grid_model:
         self.ax.set_xlim(0, self.map_size)
         self.ax.set_ylim(0, self.map_size)
         self.ax.set_aspect("equal")
-        self.ax.set_title(f"elapsed time {self.tick*SEC_PER_TICK:.3f} s.")
+        self.ax.set_title(f"elapsed time {self.tick * SEC_PER_TICK:.3f} s.")
 
         self.ax.add_patch(
             patches.Rectangle(

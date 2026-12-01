@@ -7802,9 +7802,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Black-Box-Optimization-of-Model-Superconducting-Materials">Black-Box Optimization of Model Superconducting Materials<a class="anchor-link" href="#Black-Box-Optimization-of-Model-Superconducting-Materials">¶</a></h1><p>To illustrate the effective use of black-box optimization, this sample code describes the optimization for superconducting materials composed of pseudo-materials as an example problem. Although the present sample code performs material searches based on nonlinear algebraic models, you can perform black-box optimization with the same steps based on high-precision simulations or experimental measurement results instead of model algebraic expressions. Even in such cases, you can use this example almost as is.</p>
-<p>For a basic introduction to black-box optimization and FMQA, see "<a href="https://amplify.fixstars.com/en/demo/fmqa_0_algebra">Black-Box Optimization with Quantum Annealing and Ising Machines</a>".</p>
-<p>Also, you can find <a href="https://amplify.fixstars.com/en/demo#blackbox">example programs</a> of FMQA applications in various fields such as material search, fluid engineering, chemical plant and urban transportation.</p>
+<h1 id="Searching-for-Superconducting-Alloy-Compositions-with-Black-Box-Optimization">Searching for Superconducting Alloy Compositions with Black-Box Optimization<a class="anchor-link" href="#Searching-for-Superconducting-Alloy-Compositions-with-Black-Box-Optimization">¶</a></h1><p>To show how to use black-box optimization effectively, this sample code uses a superconducting alloy composition search as an example. It changes the amounts of 9 metal elements and searches for a composition with a high critical temperature. This sample code uses a simple model that mimics a physical trend to evaluate the critical temperature. Black-box optimization is possible with the same procedure even when a high-accuracy simulation or measured data replaces this model.</p>
+<p>This sample code uses the black-box optimization library <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/">Amplify-BBOpt</a>. Amplify-BBOpt is a Python library that efficiently solves black-box optimization problems with quantum-inspired technology. It provides methods such as FMQA (Factorization Machine with Quadratic-optimization Annealing), which uses a Factorization Machine as a surrogate model.</p>
+<p>See <a href="https://amplify.fixstars.com/en/demo/fmqa_0_algebra">Black-Box Optimization with Quantum Annealing and Ising Machines</a> for the basics of FMQA.</p>
+<p>More applied sample programs that use FMQA are also available. They cover problems in fields such as fluid engineering, chemical plants, and urban transportation. You can find them <a href="https://amplify.fixstars.com/en/demo#blackbox">here</a>.</p>
 </div>
 </div>
 </div>
@@ -7815,10 +7816,49 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Problem-setting">Problem setting<a class="anchor-link" href="#Problem-setting">¶</a></h2><h3 id="Search-scenario-for-superconducting-materials">Search scenario for superconducting materials<a class="anchor-link" href="#Search-scenario-for-superconducting-materials">¶</a></h3><p>Superconductivity technology is expected to be utilized in the fields of transportation, such as maglev trains, metrology, and energy. Various superconducting materials are currently being developed to realize superconductivity.</p>
-<p>The temperature at which superconductivity is achieved (critical temperature) is generally around the absolute temperature of 0 K (Kelvin) for currently confirmed superconducting materials. Because of this, superconductivity requires costly cooling to be exploited, and its application in the real world is currently limited. Therefore, the search for high-temperature superconductors is a pressing issue.</p>
-<p>Typically, the search for materials that realize superconductivity involves a trial-and-error process of selecting and synthesizing several materials, repeatedly evaluating the critical temperature of the synthesized materials by measurement, and identifying the material to be synthesized that achieves a higher critical temperature. This process of synthesis and critical temperature evaluation is considered time-consuming. For this search, a black box optimization method is used to find a combination of materials close to the optimal solution with a relatively small number of evaluations.</p>
-<p>In this example, the search for superconducting materials consisting of pseudo materials is treated as an example to illustrate the material search by a black-box optimization method (FMQA), and a critical temperature model is used to evaluate the critical temperature. Note that the critical temperature models presented below and the combinations of materials obtained are not necessarily physically accurate, and thus the example serves for illustration purposes only.</p>
+<h2 id="Problem-setting">Problem setting<a class="anchor-link" href="#Problem-setting">¶</a></h2><h3 id="Search-scenario-for-superconducting-alloys">Search scenario for superconducting alloys<a class="anchor-link" href="#Search-scenario-for-superconducting-alloys">¶</a></h3><p>Superconductivity is a phenomenon in which the electrical resistance becomes zero below a certain temperature. This temperature is called the critical temperature. Superconducting technology is expected to be used in the transport field, such as maglev trains. It is also expected to be used in the measurement field, such as MRI, and in the energy field. However, the critical temperature of many superconducting materials is extremely low, so cooling is expensive. Therefore, the search for materials with a higher critical temperature is required.</p>
+<p>This sample code takes an alloy that mixes metal elements as the target of the search. In fact, an alloy of niobium and titanium (NbTi) is used in the superconducting magnet of an MRI. The properties of an alloy change with the ratio of the amounts of each element (the composition). Usually, a composition search proceeds by trial and error that repeats the preparation of a sample and the measurement of the critical temperature. It requires an enormous amount of time. This sample code uses FMQA, which is one of the black-box optimization methods. It searches for a composition with a high critical temperature in a small number of evaluations.</p>
+<h3 id="Compositions-to-search">Compositions to search<a class="anchor-link" href="#Compositions-to-search">¶</a></h3><p>The candidate elements are the following 9 metals.</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Element</th>
+<th>Symbol</th>
+<th>Element</th>
+<th>Symbol</th>
+<th>Element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ti</td>
+<td>Titanium</td>
+<td>V</td>
+<td>Vanadium</td>
+<td>Mo</td>
+<td>Molybdenum</td>
+</tr>
+<tr>
+<td>Zr</td>
+<td>Zirconium</td>
+<td>Nb</td>
+<td>Niobium</td>
+<td>W</td>
+<td>Tungsten</td>
+</tr>
+<tr>
+<td>Hf</td>
+<td>Hafnium</td>
+<td>Ta</td>
+<td>Tantalum</td>
+<td>Re</td>
+<td>Rhenium</td>
+</tr>
+</tbody>
+</table>
+<p>An integer from 0 to 4 represents the amount of each element, and the ratio of the amounts is the composition of the alloy. For example, when Ti is 1, Nb is 1, and the other elements are 0, the composition is an alloy of Ti and Nb at 1 : 1. When the amounts are Ti 2 and Nb 2, the composition is also the same, and the critical temperature model returns the same value. However, this sample code treats each combination of the amounts as a separate candidate. Except for the case where all amounts are 0, the number of combinations of the amounts is $5^9 - 1$, approximately 1.95 million.</p>
+<p>This sample code uses a simple critical temperature model that mimics physical trends to explain material exploration with FMQA. Therefore, the compositions and critical temperatures that this model gives are not always reproduced exactly in a real alloy. Keep this in mind.</p>
 </div>
 </div>
 </div>
@@ -7829,190 +7869,17 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Solver-client-configuration">Solver client configuration<a class="anchor-link" href="#Solver-client-configuration">¶</a></h2><p>First, we will configure the solver client of the solver we will use during the optimization cycles. In this example program, we will use Amplify AE.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
-
-<span class="c1"># Set a solver client</span>
-<span class="n">client</span> <span class="o">=</span> <span class="n">AmplifyAEClient</span><span class="p">()</span>
-<span class="c1"># If you use Amplify in a local environment, enter the Amplify API token.</span>
-<span class="c1"># client.token = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
-<span class="c1"># Set timeout to be 2 seconds</span>
-<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Definition-of-black-box-function">Definition of black-box function<a class="anchor-link" href="#Definition-of-black-box-function">¶</a></h2><p>This example code selects a combination of several materials from $D$ types of materials and performs an optimization to maximize the critical temperature of the superconducting material produced by their synthesis.</p>
-<p>In general, the critical temperature can be evaluated by experimental measurement, which requires a relatively large cost (time and money) each time the evaluation is performed. In this example code, instead of measuring the critical temperature, the following critical temperature model <code>supercon_temperature()</code> is used for evaluation. However, this function is only a substitute for experimental measurement, and its contents and parameters are treated as unknown, and the number of calls to <code>supercon_temperature()</code> is also treated as limited.</p>
-<p>The following <code>make_blackbox_func</code> function creates and returns a blackbox function <code>blackbox</code>, which is also the objective function in the present FMQA. The blackbox function <code>blackbox</code> executes <code>supercon_temperature()</code> and returns the negative value of the obtained critical temperature.</p>
-<p>In this example, optimization will progress to minimize the negative value of the obtained critical temperature.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Any</span>
-
-<span class="c1"># Set the random seed</span>
-<span class="n">seed</span> <span class="o">=</span> <span class="mi">1234</span>
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">make_blackbox_func</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Returns a function that takes a binary vector with size d as input and returns a float value"""</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_properties</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Returns randomly chosen material properties"""</span>
-        <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">ratio</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.2</span>
-        <span class="n">table1</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.23</span><span class="p">)</span>
-        <span class="n">table2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">ratio</span>
-        <span class="n">table3</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">ratio</span>
-        <span class="k">return</span> <span class="n">table1</span><span class="p">,</span> <span class="n">table2</span><span class="p">,</span> <span class="n">table3</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">supercon_temperature</span><span class="p">(</span>
-        <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">debye_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">state_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">interaction_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""For a given material choice (a binary variable vector of size d), compute and return the critical temperature. (substitute of simulation or experiment)"""</span>
-        <span class="n">debye_temperature</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">debye_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">state_density</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">state_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">interaction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">interaction_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">crit_temp</span> <span class="o">=</span> <span class="n">debye_temperature</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">state_density</span> <span class="o">/</span> <span class="n">interaction</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">crit_temp</span>
-
-    <span class="c1"># Prepare property tables</span>
-    <span class="n">debye_temperature_table</span><span class="p">,</span> <span class="n">state_density_table</span><span class="p">,</span> <span class="n">interaction_table</span> <span class="o">=</span> <span class="n">set_properties</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
-
-    <span class="c1"># Definition of the black-box function</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">blackbox</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""For a given material choice (a binary vector of size d), returns the negative of the critical temperature."""</span>
-        <span class="k">assert</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">d</span><span class="p">,)</span>  <span class="c1"># x is the 1D binary vector of size d</span>
-        <span class="n">t_c</span> <span class="o">=</span> <span class="n">supercon_temperature</span><span class="p">(</span>
-            <span class="n">x</span><span class="p">,</span> <span class="n">debye_temperature_table</span><span class="p">,</span> <span class="n">state_density_table</span><span class="p">,</span> <span class="n">interaction_table</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="o">-</span><span class="n">t_c</span>
-
-    <span class="k">return</span> <span class="n">blackbox</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>In the following, the black-box function <code>blackbox(x)</code> for the critical temperature defined above is used to evaluate the critical temperature of superconducting materials synthesized from a random selection of materials. Here, <code>num_materials</code> is the number of materials to be selected, and the input <code>x</code> is a vector of size <code>num_materials</code> consisting of 0 or 1.</p>
-<p>For example, in the case of selecting the first and last of five materials to be combined, the input vector would be <code>x = [1, 0, 0, 0, 0, 1]</code>. In this case, there are $2^5-1=31$ possible choices (combinations).</p>
-<p>For <code>num_materials = 100</code>, the number of combinations is approximately $10^{30}$, and the full-search method is considered difficult.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">num_materials</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="mi">100</span>  <span class="c1"># The size of the binary decision variable (number of materials to choose from)</span>
-<span class="p">)</span>
-
-
-<span class="n">blackbox_func</span> <span class="o">=</span> <span class="n">make_blackbox_func</span><span class="p">(</span><span class="n">num_materials</span><span class="p">)</span>
-
-<span class="c1"># Evaluate the black-box function with the random inputs for n_cycle times, and print the minimum and average values of the blackbox function</span>
-<span class="n">n_cycle</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">obj_min</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># The variable to save the minimum of the negative critical temperature</span>
-<span class="n">obj_mean</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># The variable to save the average of the negative critical temperature</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycle</span><span class="p">):</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">num_materials</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">continue</span>
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">obj_min</span> <span class="o">&gt;</span> <span class="n">obj</span><span class="p">:</span>
-        <span class="n">obj_min</span> <span class="o">=</span> <span class="n">obj</span>
-    <span class="n">obj_mean</span> <span class="o">+=</span> <span class="n">obj</span>
-<span class="n">obj_mean</span> <span class="o">/=</span> <span class="n">n_cycle</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum objective function value: </span><span class="si">{</span><span class="n">obj_min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean objective function value: </span><span class="si">{</span><span class="n">obj_mean</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="FMQA-program-implementation">FMQA program implementation<a class="anchor-link" href="#FMQA-program-implementation">¶</a></h2>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Model-training-by-machine-learning">Model training by machine learning<a class="anchor-link" href="#Model-training-by-machine-learning">¶</a></h3><p>This section implements the part of FMQA that learns the optimal parameters (weights and bias) of the model by machine learning. First, the <code>TorchFM</code> class representing the model by the Factorization Machine is defined using PyTorch.</p>
-<p>The following equation represents the Factorization Machine.</p>
+<h2 id="Definition-of-the-critical-temperature-model">Definition of the critical temperature model<a class="anchor-link" href="#Definition-of-the-critical-temperature-model">¶</a></h2><p>This sample code takes up the critical temperature model <code>critical_temperature()</code> as the subject of black-box optimization. It does not go into the details of the underlying condensed matter physics and focuses only on the input-output relation. This model calculates the critical temperature of an alloy in the following three steps.</p>
+<ol>
+<li><strong>Average the values of the elements.</strong> Average the Debye temperature $\theta_D$ of each element and its number of valence electrons $v$ by the ratio of the amounts. The Debye temperature shows how easily the atoms vibrate. Also average the value $\eta_i$ in the same way. It is the electron-phonon coupling constant $\lambda$ (a value that shows how easily superconductivity occurs) with the density-of-states contribution removed.</li>
+<li><strong>Obtain the electron-phonon coupling constant from the density of states.</strong> The critical temperature of an alloy of transition metals varies strongly with the average number of valence electrons per atom (hereafter, average valence). When the average valence is near 4.7 or near 6.5, the critical temperature tends to be high (Matthias rule). This trend comes from the increase and decrease of the density of states $N$ at the Fermi level with the number of valence electrons. $\lambda$ is proportional to $N$ (Hopfield relation). Thus, this model assumes that the d band of each element has a common shape and that only the number of electrons changes (rigid-band model). Then $\lambda = N(\bar v) \sum_i c_i \eta_i$. Here, $c_i$ is the ratio of the amounts of element $i$, $\bar v$ is the average valence, and $\eta_i = \lambda_i / N(v_i)$. For a pure element, $\lambda$ returns to the value $\lambda_i$ of the element.</li>
+<li><strong>Calculate the critical temperature with the McMillan formula.</strong> The model uses the following approximation based on the theory of superconductivity. Here, $\mu^* = 0.13$ is a constant called the Coulomb pseudopotential.</li>
+</ol>
 <p>$$
-\begin{aligned}
-  f(\boldsymbol{x} | \boldsymbol{w}, \boldsymbol{v}) &amp;= 
-  \underset{\color{red}{\mathtt{out\_linear}}}{\underline{ w_0 + \sum_{i=1}^d w_i x_i} } + \underset{\color{red}{\mathtt{out\_quadratic}}}{\underline{\frac{1}{2}
-  \left[\underset{\color{red}{\mathtt{out\_1}}}{\underline{ \sum_{f=1}^k\left(\sum_{i=1}^d v_{i f} x_i\right)^2 }} - \underset{\color{red}{\mathtt{out\_2}}}{\underline{ \sum_{f=1}^k\sum_{i=1}^d v_{i f}^2 x_i^2 }} \right] }}
-\end{aligned}
+T_c = \frac{\theta_D}{1.45} \exp\left[ -\frac{1.04 (1 + \lambda)}{\lambda - \mu^* (1 + 0.62 \lambda)} \right]
 $$</p>
-<p>The input $x$ of this model is a vector of the length $d$ as the input to the black-box function, with the following three parameters.</p>
-<ul>
-<li>$v$: 2-dimensional array of $d\times k$.</li>
-<li>$w$: 1D vector of length $d$.</li>
-<li>$w_0$: scalar</li>
-</ul>
-<p>The only hyperparameter is $k$, which is given as a positive integer less than or equal to $d$.</p>
-<p>The <code>TorchFM</code> class defined below inherits from <code>torch.nn.Module</code> and is constructed from an input vector $x$ of size $d$ and a hyperparameter $k$. The hyperparameter $k$ controls the number of parameters in the model; the larger the hyperparameter, the more parameters are, the more accurate the model becomes, but also the more prone to over-fitting.</p>
-<p>The <code>TorchFM</code> class has attributes $v$, $w$, and $w_0$ of the model parameters and updates these parameters as the training proceeds. According to the above formula, the <code>forward</code> method also outputs an estimate of $y$ from the input $x$. Since the parameters $v$, $w$, and $w_0$ are needed to construct a QUBO model later, we also define a function <code>get_parameters</code> to output these parameters.</p>
+<p>For a composition with a small $\lambda$ and a non-positive denominator of the formula, the model sets the critical temperature to 0. The model regards the composition as not superconducting.</p>
+<p>The Debye temperature of each element comes from the first-principles calculation of <a href="https://materialsproject.org/">Materials Project</a>. The electron-phonon coupling constant comes from the McMillan formula, which we solve in reverse with the measured critical temperatures of the pure elements. The measured values are from the <a href="https://srd.nist.gov/jpcrdreprint/1.555540.pdf#page=8">NIST evaluation</a>, Roberts 1976, Table 1(a), p.588. For the density of states $N(v)$, a table gives its shape. This shape has peaks near a valence of 4.7 and 6.5 and a valley near 6. We set this shape to follow the trend of the critical temperature of high-entropy alloys against the valence (<a href="https://doi.org/10.1073/pnas.1615926113">von Rohr et al. 2016</a>, <a href="https://doi.org/10.1103/PhysRevMaterials.3.090301">Sun and Cava 2019</a>). The values are not the calculated or measured values of a specific material. The coefficients 1.45, 1.04, and 0.62 of the McMillan formula are empirical values that <a href="https://doi.org/10.1103/PhysRev.167.331">McMillan 1968</a> fitted to experiments. The pure elements Ti, Zr, Hf, and Re have the hcp structure, but this model approximates them with the bcc density of states.</p>
 </div>
 </div>
 </div>
@@ -8024,138 +7891,115 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ruff: file-ignore[print, missing-terminal-punctuation]</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
 
-<span class="c1"># Set a random seed</span>
-<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="c1"># Candidate elements</span>
+<span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ti"</span><span class="p">,</span> <span class="s2">"Zr"</span><span class="p">,</span> <span class="s2">"Hf"</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">,</span> <span class="s2">"Nb"</span><span class="p">,</span> <span class="s2">"Ta"</span><span class="p">,</span> <span class="s2">"Mo"</span><span class="p">,</span> <span class="s2">"W"</span><span class="p">,</span> <span class="s2">"Re"</span><span class="p">]</span>
+<span class="c1"># Debye temperature [K]</span>
+<span class="n">debye_temperature</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">417.7</span><span class="p">,</span> <span class="mf">264.6</span><span class="p">,</span> <span class="mf">243.5</span><span class="p">,</span> <span class="mf">360.5</span><span class="p">,</span> <span class="mf">224.9</span><span class="p">,</span> <span class="mf">252.5</span><span class="p">,</span> <span class="mf">452.4</span><span class="p">,</span> <span class="mf">368.1</span><span class="p">,</span> <span class="mf">414.7</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="c1"># Electron-phonon coupling constant</span>
+<span class="n">coupling_constant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">0.378</span><span class="p">,</span> <span class="mf">0.424</span><span class="p">,</span> <span class="mf">0.355</span><span class="p">,</span> <span class="mf">0.620</span><span class="p">,</span> <span class="mf">0.906</span><span class="p">,</span> <span class="mf">0.651</span><span class="p">,</span> <span class="mf">0.416</span><span class="p">,</span> <span class="mf">0.292</span><span class="p">,</span> <span class="mf">0.465</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="c1"># Number of valence electrons</span>
+<span class="n">valence_electrons</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
 
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TorchFM</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Define a model</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            d (int): Size of input vector</span>
-<span class="sd">            k (int): Hyperparameter k</span>
-<span class="sd">        """</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w0</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Take x as input and returns a predicted value y</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            x (torch.Tensor): 2D tensor of (number of samples × d)</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            torch.Tensor: 1D tensor of predicted y (size is the number of samples)</span>
-<span class="sd">        """</span>
-        <span class="n">out_linear</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span>
-
-        <span class="n">out_1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_quadratic</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span>
-
-        <span class="n">out</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="n">out_quadratic</span>
-        <span class="k">return</span> <span class="n">out</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""Returns the parameters (weights and bias) v, w, w0"""</span>
-        <span class="n">np_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">np_v</span><span class="p">,</span> <span class="n">np_w</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np_w0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Next, we define a function <code>train()</code> to perform machine learning of the model based on the <code>TorchFM</code> class. The input is the training data $x, y$ and an instance of the <code>TorchFM</code> model. By calling the <code>train()</code> function, the <code>TorchFM</code> parameters are trained and optimized.</p>
-<p>In general machine learning, we split the data into training and validation data, optimize the parameters using the training data, and validate the model during training using the validation data. The model is validated at each epoch, and the parameters at the epoch with the highest prediction accuracy for the validation data are saved and used as the model after learning.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorDataset</span><span class="p">,</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm.auto</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span><span class="p">,</span> <span class="n">trange</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="c1"># Empirical coefficients of the McMillan formula (McMillan, Phys. Rev. 167, 331 (1968))</span>
+<span class="n">MCMILLAN_PREFACTOR</span> <span class="o">=</span> <span class="mf">1.45</span>
+<span class="n">MCMILLAN_EXPONENT</span> <span class="o">=</span> <span class="mf">1.04</span>
+<span class="n">MCMILLAN_MU_FACTOR</span> <span class="o">=</span> <span class="mf">0.62</span>
+<span class="c1"># Coulomb pseudopotential. A common value for transition metals</span>
+<span class="n">MU_STAR</span> <span class="o">=</span> <span class="mf">0.13</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Perform training of a FM model</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mcmillan_temperature</span><span class="p">(</span><span class="n">theta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">lam</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the critical temperature [K] with the McMillan formula.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        x (np.ndarray): Training data (input vectors)</span>
-<span class="sd">        y (np.ndarray): Training data (output values)</span>
-<span class="sd">        model (TorchFM): a TorchFM model</span>
+<span class="sd">        theta: Debye temperature [K]</span>
+<span class="sd">        lam: Electron-phonon coupling constant</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Critical temperature [K]. 0 when the denominator is not positive, because the composition is not superconducting</span>
 <span class="sd">    """</span>
-
-    <span class="c1"># Number of iterations</span>
-    <span class="n">epochs</span> <span class="o">=</span> <span class="mi">2000</span>
-    <span class="c1"># Model optimizer</span>
-    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">w0</span><span class="p">],</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
-    <span class="c1"># Loss function</span>
-    <span class="n">loss_func</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
-
-    <span class="c1"># Prepare the dataset</span>
-    <span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span>
+    <span class="n">denom</span> <span class="o">=</span> <span class="n">lam</span> <span class="o">-</span> <span class="n">MU_STAR</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">MCMILLAN_MU_FACTOR</span> <span class="o">*</span> <span class="n">lam</span><span class="p">)</span>
+    <span class="n">safe_denom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">denom</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">denom</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">tc</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">theta</span> <span class="o">/</span> <span class="n">MCMILLAN_PREFACTOR</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">MCMILLAN_EXPONENT</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">lam</span><span class="p">)</span> <span class="o">/</span> <span class="n">safe_denom</span><span class="p">)</span>
     <span class="p">)</span>
-    <span class="n">dataset</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span><span class="p">)</span>
-    <span class="n">train_set</span><span class="p">,</span> <span class="n">valid_set</span> <span class="o">=</span> <span class="n">random_split</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>
-    <span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">valid_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">valid_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">denom</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tc</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 
-    <span class="c1"># Execute the training</span>
-    <span class="n">min_loss</span> <span class="o">=</span> <span class="mf">1e18</span>  <span class="c1"># Save the minimum loss value</span>
-    <span class="n">best_state</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>  <span class="c1"># Save the best model parameters</span>
 
-    <span class="c1"># Visualize progress using `tqdm` instead of `range`</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">epochs</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="c1"># Training phase</span>
-        <span class="k">for</span> <span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-            <span class="n">pred_y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_train</span><span class="p">)</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">pred_y</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="c1"># Shape of the density of states at the Fermi level [states/eV/atom] as a function of the valence.</span>
+<span class="c1"># The values follow the trend that the critical temperature of an alloy is high near a valence</span>
+<span class="c1"># of 4.7 and 6.5. They are not the calculated or measured values of a specific material.</span>
+<span class="n">dos_valence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.3</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">,</span> <span class="mf">5.9</span><span class="p">,</span> <span class="mf">6.1</span><span class="p">,</span> <span class="mf">6.3</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mf">6.8</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">dos_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">]</span>
+<span class="p">)</span>
 
-        <span class="c1"># Validation phase</span>
-        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">for</span> <span class="n">x_valid</span><span class="p">,</span> <span class="n">y_valid</span> <span class="ow">in</span> <span class="n">valid_loader</span><span class="p">:</span>
-                <span class="n">out_valid</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_valid</span><span class="p">)</span>
-                <span class="n">loss</span> <span class="o">+=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">out_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">loss</span> <span class="o">&lt;</span> <span class="n">min_loss</span><span class="p">:</span>
-                <span class="c1"># Save the model parameter is the loss function value is updated</span>
-                <span class="n">best_state</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">())</span>
-                <span class="n">min_loss</span> <span class="o">=</span> <span class="n">loss</span>
 
-    <span class="c1"># Update model based on the trainded parameters</span>
-    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">best_state</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">density_of_states</span><span class="p">(</span><span class="n">vec</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the density of states at the Fermi level from the number of valence electrons (rigid-band model).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        vec: Number of valence electrons. The value averaged by the ratio of the amounts, or an array of the number of valence electrons of each element</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Density of states at the Fermi level [states/eV/atom]</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">vec</span><span class="p">,</span> <span class="n">dos_valence</span><span class="p">,</span> <span class="n">dos_value</span><span class="p">)</span>
+
+
+<span class="c1"># Electron-phonon coupling constant with the density-of-states contribution removed</span>
+<span class="n">coupling_per_dos</span> <span class="o">=</span> <span class="n">coupling_constant</span> <span class="o">/</span> <span class="n">density_of_states</span><span class="p">(</span><span class="n">valence_electrons</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">average_valence</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the average number of valence electrons from the amounts.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: Amount of each element. The last axis corresponds to the elements</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Average number of valence electrons</span>
+<span class="sd">    """</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">amounts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">amounts</span> <span class="o">@</span> <span class="n">valence_electrons</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">total</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">critical_temperature</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Calculate the critical temperature [K] from the amounts.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: Amount of each element. The last axis corresponds to the elements</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Critical temperature [K]</span>
+<span class="sd">    """</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">amounts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">amounts</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="c1"># 1. Average the values of the elements by the ratio of the amounts</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">debye_temperature</span>
+    <span class="n">vec</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">valence_electrons</span>
+    <span class="n">eta</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">coupling_per_dos</span>
+
+    <span class="c1"># 2. Multiply by the density of states at the average valence to obtain the electron-phonon coupling constant</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">density_of_states</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span> <span class="o">*</span> <span class="n">eta</span>
+
+    <span class="c1"># 3. Calculate the critical temperature with the McMillan formula</span>
+    <span class="k">return</span> <span class="n">mcmillan_temperature</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8168,17 +8012,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Solving-the-model-with-Amplify">Solving the model with Amplify<a class="anchor-link" href="#Solving-the-model-with-Amplify">¶</a></h2><p>Next, we implement the <code>anneal</code> function to minimize the inferred machine learning model, corresponding to the lower left part of the FMQA cycle diagram (reproduced below), where the input is the model <code>TorchFM</code> class after training, and the output is a vector $x$ that minimizes the model.</p>
-<p><img alt="" src="../figures/fmqa_0_algebra/fmqa_cycle.drawio.svg"/></p>
-<p>Solve the following optimization problem for the class <code>TorchFM</code> model learned earlier to find the input $x$ such that the inferred model is minimized.</p>
-<p>$$
-  \underset{x}{\mathrm{argmin}} \quad 
-  \underset{\color{red}{\mathtt{out\_linear}}}{\underline{ w_0 + \sum_{i=1}^d w_i x_i} } + \underset{\color{red}{\mathtt{out\_quadratic}}}{\underline{\frac{1}{2}
-  \left[\underset{\color{red}{\mathtt{out\_1}}}{\underline{ \sum_{f=1}^k\left(\sum_{i=1}^d v_{i f} x_i\right)^2 }} - \underset{\color{red}{\mathtt{out\_2}}}{\underline{ \sum_{f=1}^k\sum_{i=1}^d v_{i f}^2 x_i^2 }} \right] }}
-$$</p>
-<p>The decision variable in this optimization problem is $x$. It is a one-dimensional binary variable vector of length $d$, just like the input vector to the black-box function. Also, $v$, $w$, and $w_0$, parameters in the learning phase, are constants here.</p>
-<p>We define the <code>anneal</code> function that performs the optimization using Amplify AE for the given model as follows. The <code>anneal</code> function uses the <code>VariableGenerator</code> to create a 1D binary vector <code>x</code> of length $d$, and then uses the binary variable array $x$ and $v$, $w$, and $w_0$ obtained from the <code>TorchFM</code> class to create a Factorization Machine The objective function to be optimized is created according to the formula of <code>Factorization Machine</code>.</p>
-<p>After building the optimization model, we will perform minimization of the objective function using the created QUBO model and the solver client <code>AmplifyAEClient</code> defined earlier.</p>
+<p>The critical temperatures of the pure elements are calculated to confirm that the formula agrees with the constants from the inverse calculation. For example, the calculated value of niobium (Nb) almost agrees with the NIST evaluation of 9.25 K. Also, NbTi is an alloy of Nb and Ti mixed at an atomic ratio of about 4 : 6. Its calculated value is about 8.8 K, which is slightly lower than the measured value of about 9-10 K.</p>
 </div>
 </div>
 </div>
@@ -8190,35 +8024,15 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">VariableGenerator</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">solve</span><span class="p">,</span> <span class="n">Poly</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elements</span><span class="p">):</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span>
+    <span class="n">amounts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">amounts</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
 
-
-<span class="k">def</span><span class="w"> </span><span class="nf">anneal</span><span class="p">(</span><span class="n">torch_model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Take the parameters of the FM model and find x that gives the minimum value of the FM model as the QUBO model described by those parameters."""</span>
-
-    <span class="c1"># Generate a binary variable array of size d</span>
-    <span class="n">gen</span> <span class="o">=</span> <span class="n">VariableGenerator</span><span class="p">()</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="s2">"Binary"</span><span class="p">,</span> <span class="n">torch_model</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-
-    <span class="c1"># Obtain FM parameters v, w, w0 from TorchFM</span>
-    <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">w0</span> <span class="o">=</span> <span class="n">torch_model</span><span class="o">.</span><span class="n">get_parameters</span><span class="p">()</span>
-
-    <span class="c1"># Create the objective function</span>
-    <span class="n">out_linear</span> <span class="o">=</span> <span class="n">w0</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">out_1</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># type: ignore</span>
-    <span class="n">out_2</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">objective</span><span class="p">:</span> <span class="n">Poly</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-
-    <span class="c1"># Construct combinatorial optimization model</span>
-    <span class="n">amplify_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">objective</span><span class="p">)</span>
-
-    <span class="c1"># Execute the optimization (pass the constructed QUBO model and the solver client created in the beginning)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">amplify_model</span><span class="p">,</span> <span class="n">client</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">solutions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No solution was found."</span><span class="p">)</span>
-
-    <span class="c1"># Return the input that minimizes the model</span>
-    <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">nbti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span>
+<span class="n">nbti</span><span class="p">[</span><span class="n">elements</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Nb"</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">nbti</span><span class="p">[</span><span class="n">elements</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Ti"</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nb2Ti3: </span><span class="si">{</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">nbti</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8231,20 +8045,9 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now that we have defined the <code>train</code> function for machine learning and the <code>anneal</code> function for optimization, which are the core of FMQA, we can execute FMQA using these functions.</p>
-<p>The black-box function (corresponding to experiment or simulation) to be used for th epresent black-box optimization is the <code>blackbox_func()</code> already defined above. This function takes a NumPy one-dimensional binary vector of length $d = 100$ consisting of $0$ or $1$ and returns the negative value of the critical temperature.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Creating-initial-training-data">Creating initial training data<a class="anchor-link" href="#Creating-initial-training-data">¶</a></h3><p>Next, the <code>black-box</code> function $y = f(\boldsymbol{x})$ is evaluated on the input vector $\boldsymbol{x}$ to create $N_0$ initial training data. The <code>black-box</code> function corresponds to the results of a simulation or experiment, so you can create these data based on previous experiments or simulations.</p>
-<p>We define the <code>init_training_data</code> function to create the initial training data using a random $N_0$ input vector $x$ as follows. This function takes the <code>black-box</code> function and the number of initial training data $N_0$ and returns $N_0$ input vectors $\boldsymbol{x}$ and corresponding output $y$ as initial training data.</p>
+<h2 id="Definition-of-the-black-box-function">Definition of the black-box function<a class="anchor-link" href="#Definition-of-the-black-box-function">¶</a></h2><p>In practice, the critical temperature requires the preparation and measurement of a sample, and each run costs a great deal of time and money. This sample code uses the <code>critical_temperature()</code> defined above to evaluate the critical temperature instead of the measurement. However, this function is only a substitute for an experiment or a simulation. Therefore, the internal structure and the parameters are regarded as unknown (a black box). Because of the evaluation cost, the function is also treated as having an upper limit on the number of calls.</p>
+<p>In Amplify-BBOpt, we define a black-box function with the <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.blackbox.html"><code>@blackbox</code></a> decorator. When we set an Amplify-BBOpt decision variable as a default argument of the black-box function, the decision variable and the black-box function become associated. Here, we prepare one integer decision variable of the <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.IntegerVariable.html"><code>IntegerVariable</code></a> class for each element to represent the amount of an element. The value range is 0 to 4.</p>
+<p>Amplify-BBOpt minimizes the value of the black-box function. Therefore, the function <code>supercon_blackbox</code> that we define returns the negative value of the critical temperature. Minimizing the negative value of the critical temperature is the same as maximizing the critical temperature. In this sample code, this function is called the objective function. The value that the objective function returns for a given decision variable is called the objective function value.</p>
 </div>
 </div>
 </div>
@@ -8256,29 +8059,25 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">init_training_data</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n0</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Craete initial training data of n0 samples"""</span>
-    <span class="k">assert</span> <span class="n">n0</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="o">**</span><span class="n">d</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerVariable</span><span class="p">,</span> <span class="n">blackbox</span>
 
-    <span class="c1"># Generate n0 random inputs of size d</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
-
-    <span class="c1"># Check if these random inputs are unique. If not, modify corresponding inputs</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">while</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n0</span><span class="p">:</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n0</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">))))</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-    <span class="c1"># Evaluate black-bok function to obtain n0 output values</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n0</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n0</span><span class="p">):</span>
-        <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
-
-    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+<span class="c1"># Integer decision variable that represents the amount of an element. The value range is 0 to 4.</span>
+<span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">IntegerVariable</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span>
 
 
-<span class="n">N0</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># Number of samples in the initlal training data</span>
-<span class="n">x_init</span><span class="p">,</span> <span class="n">y_init</span> <span class="o">=</span> <span class="n">init_training_data</span><span class="p">(</span><span class="n">num_materials</span><span class="p">,</span> <span class="n">N0</span><span class="p">)</span>
+<span class="nd">@blackbox</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">supercon_blackbox</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the negative value of the critical temperature for the given amounts.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x: Amount of each element</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Negative value of the critical temperature</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8291,7 +8090,30 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Now, we have $N_0$-pair of initial training data (10 pairs of the input vector of size 100 and the output value).</p>
+<p>To compare the effect of FMQA, we first select the amounts at random, evaluate them 50 times, and check the critical temperatures that we obtain. The 50 evaluations are the same as the number of evaluations that we later give to FMQA.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Fix the random seed</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+<span class="c1"># Evaluate 50 random amounts</span>
+<span class="n">random_x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">)))</span>
+<span class="n">random_tc</span> <span class="o">=</span> <span class="n">critical_temperature</span><span class="p">(</span><span class="n">random_x</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Max critical temperature (random): </span><span class="si">{</span><span class="n">random_tc</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean critical temperature (random): </span><span class="si">{</span><span class="n">random_tc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+</pre></div>
+</div>
 </div>
 </div>
 </div>
@@ -8302,24 +8124,18 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Running-an-FMQA-cycle">Running an FMQA cycle<a class="anchor-link" href="#Running-an-FMQA-cycle">¶</a></h2><p>Using the $N_0$ pairs of initial training data created above, we will run the FMQA cycles, by performing the following operations per FMQA cycle.</p>
+<h2 id="Running-FMQA-with-Amplify-BBOpt">Running FMQA with Amplify-BBOpt<a class="anchor-link" href="#Running-FMQA-with-Amplify-BBOpt">¶</a></h2><p>In FMQA, we repeat the following cycle to search for an input with a small objective function value.</p>
 <ol>
-<li>Train the model<ul>
-<li>Construct a model of class <code>TorchFM</code> and train it by calling the <code>train</code> function on the model with initial training data <code>x = x_init</code>, <code>y = y_init</code>.</li>
-</ul>
-</li>
-<li>Minimize the model<ul>
-<li>Minimize the model by passing a trained model of class <code>TorchFM</code> to the <code>anneal</code> function to get $\hat{x}$ that minimizes the model.</li>
-<li>If $\hat{x}$ is already included in the training data <code>x</code>, change part of $\hat{x}$ to avoid duplicate training data.</li>
-</ul>
-</li>
-<li>Evaluation of black-box function<ul>
-<li>Input $\hat{x}$ to the black-box function and get output $\hat{y}$.</li>
-<li>Add $\hat{x}$ and $\hat{y}$ to the traiing data <code>x</code> and <code>y</code>, respectively.</li>
-</ul>
-</li>
+<li>Use a Factorization Machine (FM) to train a surrogate model that approximates the black-box function from the evaluation results so far.</li>
+<li>Use an Ising machine to minimize the value of the surrogate model, and decide the input to evaluate next.</li>
+<li>Evaluate the black-box function on that input, and add the result to the training data.</li>
 </ol>
-<p>An example implementation of the above is as follows: Since the execution takes approximately 10 minutes of computation time, an example output is shown in <a href="#execution-example">Execution example</a>.</p>
+<p>Amplify-BBOpt provides this sequence of operations as a library, and we can implement it mainly with the following two classes.</p>
+<ul>
+<li><a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.FMTrainer.html"><code>FMTrainer</code></a>: Handles the training of the surrogate model.</li>
+<li><a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html"><code>Optimizer</code></a>: Handles the optimization cycle above. <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/custom_cycle.html#optimization-steps">Processing such as avoiding duplicate solutions</a> is also performed internally.</li>
+</ul>
+<p>Pass the black-box function (<code>supercon_blackbox</code>), the surrogate model trainer (<code>FMTrainer</code> class), and the solver client to the <code>Optimizer</code> class. This sample code uses Amplify AE as the solver. Add the initial training data that the surrogate model training needs with the <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.add_random_training_data"><code>add_random_training_data</code></a> method. Then run the optimization cycle with the <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.optimize"><code>optimize</code></a> method.</p>
 </div>
 </div>
 </div>
@@ -8331,139 +8147,287 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Number of FMQA cycles</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMTrainer</span><span class="p">,</span> <span class="n">Optimizer</span>
+
+<span class="c1"># Set the solver client to Amplify AE</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">AmplifyAEClient</span><span class="p">()</span>
+<span class="c1"># If you run this in a local environment or elsewhere, uncomment the line below. Then enter the access token for Amplify AE.</span>
+<span class="c1"># client.token = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
+
+<span class="c1"># Set the time limit of one minimization by Amplify AE to 1 second</span>
+<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Size of the initial training data</span>
+<span class="n">N0</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="c1"># Number of FMQA cycles</span>
 <span class="n">N</span> <span class="o">=</span> <span class="mi">40</span>
 
-<span class="c1"># Initialize training data</span>
-<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x_init</span><span class="p">,</span> <span class="n">y_init</span>
-
-<span class="c1"># Perform N FMQA cycles</span>
-<span class="c1"># Use `tqdm` instead of `range` to visualize the progress</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
-    <span class="c1"># Create machine-learning model</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">TorchFM</span><span class="p">(</span><span class="n">num_materials</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-
-    <span class="c1"># Train the machine-learning model</span>
-    <span class="n">train</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># Obtain the input that yields the minimum value of the trained model</span>
-    <span class="n">x_hat</span> <span class="o">=</span> <span class="n">anneal</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># Ensure the uniqueness of x_hat</span>
-    <span class="k">while</span> <span class="p">(</span><span class="n">x_hat</span> <span class="o">==</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="n">flip_idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_materials</span><span class="p">))</span>
-        <span class="n">x_hat</span><span class="p">[</span><span class="n">flip_idx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">x_hat</span><span class="p">[</span><span class="n">flip_idx</span><span class="p">]</span>
-
-    <span class="c1"># Evaluate the black-box function with the estimated x_hat</span>
-    <span class="n">y_hat</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x_hat</span><span class="p">)</span>
-
-    <span class="c1"># Add the evaluation results to the training data set</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x_hat</span><span class="p">))</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">y_hat</span><span class="p">)</span>
-
-    <span class="n">tqdm</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FMQA cycle </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: found y = </span><span class="si">{</span><span class="n">y_hat</span><span class="si">}</span><span class="s2">; current best = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>After running the above cell, <code>x</code> and <code>y</code> have input-output pairs of black-box function evaluations. The number of pairs is $N_0 + N = 50$.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The following gives the input that gives the minimum value of the black box function evaluation and its value.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">min_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best x = </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best y = </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Plotting-the-evolution-of-the-evaluated-values">Plotting the evolution of the evaluated values<a class="anchor-link" href="#Plotting-the-evolution-of-the-evaluated-values">¶</a></h3><p>Below are $N_0$ initial training data and the evolution of the optimized evaluation values of the black-box function over $N$ FMQA cycles. The initial training data is shown in blue, and the evaluation values obtained by the FMQA cycles are shown in red.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-
-<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">()</span>
-<span class="c1"># Evaluation results obtained during initial training data generation</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">N0</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span>
+<span class="c1"># Build the Optimizer that runs FMQA</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Optimizer</span><span class="p">(</span>
+    <span class="n">blackbox</span><span class="o">=</span><span class="n">supercon_blackbox</span><span class="p">,</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">FMTrainer</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">),</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="c1"># Evaluation results during the FMQA cycles</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">N0</span><span class="p">,</span> <span class="n">N0</span> <span class="o">+</span> <span class="n">N</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of iterations"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"f(x)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Add N0 random inputs and their objective function values as initial training data</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">add_random_training_data</span><span class="p">(</span><span class="n">num_data</span><span class="o">=</span><span class="n">N0</span><span class="p">)</span>
+
+<span class="c1"># Run the FMQA cycle N times</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">num_iterations</span><span class="o">=</span><span class="n">N</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>After you run the cell above, the <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.training_data"><code>optimizer.training_data</code></a> attribute holds the inputs and outputs of $N_0 + N = 50$ black-box function evaluations. The run takes about 1 minute, so an example result is shown in <a href="#execution_example">Example output</a>.</p>
+<p>The <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/result.html#retrieving-the-best-solution"><code>optimizer.best</code></a> attribute gives the input that yields the minimum objective function value and that value. The next cell shows the best amounts of the elements and the corresponding critical temperature.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Evaluated amounts of the elements and critical temperatures. Restore the sign of the objective function value.</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">training_data</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="n">tc_history</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">training_data</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">composition_label</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert the amounts to a string such as Ti2Nb3.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: Amount of each element</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        String that represents the amounts</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">}{</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+
+<span class="n">best_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best composition: </span><span class="si">{</span><span class="n">composition_label</span><span class="p">(</span><span class="n">best_x</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Critical temperature: </span><span class="si">{</span><span class="n">tc_history</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average valence electrons: </span><span class="si">{</span><span class="n">average_valence</span><span class="p">(</span><span class="n">best_x</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Evolution-of-the-critical-temperature">Evolution of the critical temperature<a class="anchor-link" href="#Evolution-of-the-critical-temperature">¶</a></h3><p>Plot the critical temperature at each evaluation. Show the initial training data in blue and the values evaluated in the FMQA cycles in red. Show the maximum value so far as a black line. The gray dashed line is the maximum from 50 random evaluations. Move the mouse cursor over each point to see the amounts of the elements.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+
+<span class="n">evals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N0</span> <span class="o">+</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">composition_label</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+<span class="c1"># Shade the span of the initial training data</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_vrect</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">N0</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"initial training data"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"FMQA cycle"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">tc_history</span><span class="p">),</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+    <span class="n">line_color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span>
+    <span class="n">line_shape</span><span class="o">=</span><span class="s2">"hv"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"best so far"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_hline</span><span class="p">(</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">random_tc</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
+    <span class="n">line_dash</span><span class="o">=</span><span class="s2">"dash"</span><span class="p">,</span>
+    <span class="n">line_color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span>
+    <span class="n">annotation_text</span><span class="o">=</span><span class="s2">"best of 50 random samples"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"black-box function evaluations"</span><span class="p">,</span>
+    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"critical temperature [K]"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Discussion-of-results">Discussion of results<a class="anchor-link" href="#Discussion-of-results">¶</a></h2><h3 id="Comparison-with-the-full-search">Comparison with the full search<a class="anchor-link" href="#Comparison-with-the-full-search">¶</a></h3><p>Because the critical temperature model of this sample code is cheap to compute, it can evaluate all of the approximately 1.95 million combinations of amounts. This verification is impossible in a real experiment or a simulation. Here we run the full search to check the quality of the FMQA solution.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Evaluate all of the approximately 1.95 million combinations of amounts</span>
+<span class="n">all_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">indices</span><span class="p">((</span><span class="mi">5</span><span class="p">,)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="c1"># Exclude the combination in which every amount is 0, because it forms no alloy</span>
+<span class="n">all_x</span> <span class="o">=</span> <span class="n">all_x</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="n">all_tc</span> <span class="o">=</span> <span class="n">critical_temperature</span><span class="p">(</span><span class="n">all_x</span><span class="p">)</span>
+
+<span class="n">best_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">all_tc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Global best composition: </span><span class="si">{</span><span class="n">composition_label</span><span class="p">(</span><span class="n">all_x</span><span class="p">[</span><span class="n">best_index</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Global best critical temperature: </span><span class="si">{</span><span class="n">all_tc</span><span class="p">[</span><span class="n">best_index</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean critical temperature over all compositions: </span><span class="si">{</span><span class="n">all_tc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+
+<span class="c1"># Share of the combinations that beat the FMQA best value</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">all_tc</span> <span class="o">&gt;</span> <span class="n">tc_history</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FMQA best is in the top </span><span class="si">{</span><span class="n">ratio</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> % of all compositions"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>After 50 evaluations, FMQA finds a composition in the top few percent of all combinations of amounts. It often does not reach the maximum of the full search, but it beats the maximum from 50 random evaluations. However, the solutions of Amplify AE are not perfectly reproducible, so the specific values change from run to run.</p>
+<h3 id="Average-valence-and-critical-temperature">Average valence and critical temperature<a class="anchor-link" href="#Average-valence-and-critical-temperature">¶</a></h3><p>Next, we show the evaluated compositions in terms of the relation between the average valence and the critical temperature. The gray points are 20,000 points that are chosen at random from all combinations of amounts. Because very few compositions have a high critical temperature, these 20,000 points rarely contain one. Thus, for each average valence, we show the maximum critical temperature from the full search as a gray line. An FMQA point can lie above the gray points, but it never goes over the gray line.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Choose 20,000 points from all combinations of amounts for the background</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">all_x</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Find the maximum critical temperature from the full search for each average valence</span>
+<span class="n">all_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">average_valence</span><span class="p">(</span><span class="n">all_x</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">envelope_vec</span><span class="p">,</span> <span class="n">inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">all_vec</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">envelope_tc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">envelope_vec</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">envelope_tc</span><span class="p">,</span> <span class="n">inverse</span><span class="p">,</span> <span class="n">all_tc</span><span class="p">)</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">all_x</span><span class="p">[</span><span class="n">sample</span><span class="p">]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">all_tc</span><span class="p">[</span><span class="n">sample</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"lightgray"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"all compositions (sample)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">envelope_vec</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">envelope_tc</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+    <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"gray"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"max over all compositions"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="n">N0</span><span class="p">]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"initial training data"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">N0</span><span class="p">:]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"FMQA cycle"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"average valence electrons"</span><span class="p">,</span>
+    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"critical temperature [K]"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The gray line shows that the critical temperature is high near an average valence of 4.7 and 6.5, and low near 5.9. This is the trend of the Matthias rule that we built into the critical temperature model. The FMQA points (red) typically gather near an average valence of 4.7. FMQA does not know the formula of this critical temperature model, and it learns the surrogate model only from the evaluation results. Even so, this means that FMQA found the range of the average valence that makes the critical temperature high. It concentrated its evaluations on the compositions in that range.</p>
+<p>On the other hand, the composition that gives the maximum in the full search has an average valence near 6.5. Because very few compositions are in this range, 50 evaluations tend not to find one. Increasing the number of evaluations may also make it possible to find these compositions.</p>
+<h2 id="Summary-and-extensions">Summary and extensions<a class="anchor-link" href="#Summary-and-extensions">¶</a></h2><p>This sample code sets the amounts of 9 metal elements as integer decision variables. It searches for a composition of an alloy with a high critical temperature by FMQA with Amplify-BBOpt. FMQA evaluates only 50 of approximately 1.95 million combinations of amounts and finds a composition with a higher critical temperature than a random search finds.</p>
+<p>This sample code can be extended as follows.</p>
+<ul>
+<li>Replace the evaluation method. Replace <code>critical_temperature()</code> with a simulation such as a first-principles calculation, or with the measurement results of an experiment. If you replace only the black-box function, you can use the FMQA part as it is.</li>
+<li>Change the search range. Increase the candidate elements, or change the upper limit of the amounts. Change the arrays such as <code>elements</code> and the range of <code>IntegerVariable</code>.</li>
+<li>Add a constraint. Give a constraint to Amplify-BBOpt, such as a fixed sum of the amounts or an upper limit on the amount of a specific element. See <a href="https://amplify.fixstars.com/en/docs/amplify-bbopt/v1/constraint.html">constraint conditions</a> in the documentation for details.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -8475,8 +8439,8 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="execution_example"></a></p>
-<h3 id="Execution-example">Execution example<a class="anchor-link" href="#Execution-example">¶</a></h3><p>The output of a typical plot obtained by running this sample code is shown below. The optimization uses a QUBO solver, so the results will vary from run to run. However, you can see that the evaluated value of the black-box function decreases with the number of FMQA cycles.</p>
-<p><img alt="plot_history" src="../figures/fmqa_1_supercon/fmqa_1_supercon_history.png"/></p>
+<h3 id="Example-output">Example output<a class="anchor-link" href="#Example-output">¶</a></h3><p>The result of a search by Fixstars Amplify AE can change from run to run, so the solution obtained is not perfectly reproducible. Typically, the maximum critical temperature is updated as the FMQA cycles proceed. The following shows an example of the output that this sample code gives.</p>
+<p><img alt="Plot of the evolution of the critical temperature" src="../figures/fmqa_1_supercon/fmqa_1_supercon_history.png"/></p>
 </div>
 </div>
 </div>

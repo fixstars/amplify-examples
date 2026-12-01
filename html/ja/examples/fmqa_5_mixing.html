@@ -7796,70 +7796,34 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55e92088">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4">ブラックボックス最適化による撹拌機の設計パラメータの自動調整<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4">¶</a></h1><p>撹拌機は、化学プロセスや食品製造など多くの分野で活用される重要な装置です。その設計や運転条件の設定は、混合効率や製品品質に大きな影響を与える一方、経験や試行錯誤に依存することが少なくありません。</p>
-<p>本チュートリアルでは、撹拌機の設計に関わる 5 つのパラメータを対象に、イジングマシン活用によるブラックボックス最適化 (BBO) を用いて、最適な条件を見つけるアプローチを紹介します。これらのパラメータは、具体的に何を指すかは明示されていませんが、撹拌機の性能を左右する「設計上の選択すべき項目」として捉えてください。実際の設計や制御と同様に、「最適な条件はあるが、それがどういう効果があるかは必ずしも明確ではない」状態からスタートします。</p>
-<p>本チュートリアルでは、パラメータの組み合わせに応じた撹拌性能（ここでは撹拌後の濃度のばらつき度合い）を、シミュレーターを通じて評価します。物理モデルの詳細やシミュレーターの中身を理解する必要はありません。目的関数の形状も構造も不明なまま、いかに効率よく最良の設計パラメータを見つけ出せるかが、ブラックボックス最適化の主眼です。</p>
-<p>イジングマシン活用によるブラックボックス最適化の力を、工学的な課題設定の中で体験してみましょう。</p>
-<p>本サンプルコードで用いる、機械学習と量子アニーリング・イジングマシンによるブラックボックス最適化の基本知識については、『<a href="https://amplify.fixstars.com/ja/demo/fmqa_0_algebra">量子アニーリング・イジングマシンによるブラックボックス最適化</a>』をご覧ください。イジングマシン活用によるその他のブラックボックス最適化事例は<a href="https://amplify.fixstars.com/ja/demo#blackbox">こちら</a>を参照してください。</p>
-<p>本サンプルプログラムは以下の構成となっています。</p>
-<ul>
-<li>1. <a href="#obj">目的関数の説明</a><ul>
-<li>1.1. <a href="#sim">撹拌シミュレーターの説明</a></li>
-<li>1.2. <a href="#bbfunc">ブラックボックス目的関数の実装</a></li>
-</ul>
-</li>
-<li>2. <a href="#impl">ブラックボックス最適化のプログラム実装（整数変数）</a><ul>
-<li>2.1. <a href="#var">決定変数クラスの定義</a><ul>
-<li>2.1.1. <a href="#encoding">ドメインウォール・エンコーディングとは</a></li>
-<li>2.1.2. <a href="#integer_variable">整数決定変数クラス <code>IntegerVariable</code> の説明</a></li>
-</ul>
-</li>
-<li>2.2. <a href="#fm">FM モデル実装</a></li>
-<li>2.3. <a href="#train">機械学習関数の実装</a></li>
-<li>2.4. <a href="#client">ソルバークライアントの設定</a></li>
-<li>2.5. <a href="#opt">イジングマシンによる最適化の実装</a></li>
-<li>2.6. <a href="#data">初期学習データを生成する関数の実装</a></li>
-</ul>
-</li>
-<li>3. <a href="#exec">最適化の実行</a></li>
-<li>4. <a href="#eval">最適化結果と履歴の評価</a><ul>
-<li>4.1. <a href="#plot">結果のプロット</a></li>
-<li>4.2. <a href="#example">FMQA の実行例</a></li>
-</ul>
-</li>
-</ul>
-<hr/>
-<p>※本オンラインデモ &amp; チュートリアル環境では、連続実行時間が20分程度に制限されている為、サンプルプログラム内の試行回数を極端に削減しています。条件を変更して最適化を試される場合など、実行時間が20分を超えることが想定される場合、本サンプルプログラムをご自身の環境にコピーした上で実行してください。その場合、本ノートブックに加え、シミュレーターに関する以下の .py ファイルを適宜ダウンロード後、次のようなディレクトリ構成で保存し、サンプルコードを実行してください。</p>
-<p>├ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/fmqa_5_mixing.ipynb">fmqa_5_mixing.ipynb</a>（本サンプルプログラム）<br/>
-└ utils/<br/>
-     ├ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/utils/__init__.py">__init__.py</a> （空ファイル）<br/>
-     └ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/utils/mixing.py">mixing.py</a></p>
+<h1 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4">ブラックボックス最適化による撹拌機の設計パラメータの自動調整<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E8%87%AA%E5%8B%95%E8%AA%BF%E6%95%B4">¶</a></h1><p>撹拌機は、化学プロセスや食品製造など多くの分野で使われる装置です。その設計や運転条件の設定は、混合効率や製品品質に大きな影響を与えます。混合の進み具合は設計パラメータに依存しますが、適切な組み合わせを事前に決めるのは簡単ではなく、経験や試行錯誤に頼ることも少なくありません。本サンプルコードでは、撹拌機の設計に関わる 5 つのパラメータを対象に、少ない評価回数で良い組み合わせを探すアプローチを紹介します。</p>
+<p>ブラックボックス最適化とは、内部構造が未知の関数を評価値だけで最適化する手法です。本サンプルコードでは、そのためのライブラリ <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/">Amplify-BBOpt</a> を用います。Amplify-BBOpt は、量子インスパイアード技術を活用してブラックボックス最適化問題を効率的に解く Python ライブラリです。本サンプルコードで用いる手法は、Polynomial-Based Kernel with Quadratic-Optimization Annealing (Kernel-QA) です。カーネルモデルでブラックボックス関数を近似し、<code>KMTrainer</code> がその学習を担当します。ほかに、Factorization Machine をサロゲートモデルに用いる FMQA (Factorization Machine with Quadratic-optimization Annealing) などの手法も提供します。</p>
+<p>ブラックボックス最適化の基本知識については、『<a href="https://amplify.fixstars.com/ja/demo/fmqa_0_algebra">量子アニーリング・イジングマシンによるブラックボックス最適化</a>』をご覧ください。</p>
+<p>イジングマシンを活用したその他のブラックボックス最適化事例は、<a href="https://amplify.fixstars.com/ja/demo#blackbox">こちら</a>からご覧ください。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ea289fb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="obj"></a></p>
-<h2 id="1.-%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%AE%E8%AA%AC%E6%98%8E">1. 目的関数の説明<a class="anchor-link" href="#1.-%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E3%81%AE%E8%AA%AC%E6%98%8E">¶</a></h2><p><a id="sim"></a></p>
-<h3 id="1.1.-%E6%92%B9%E6%8B%8C%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E8%AA%AC%E6%98%8E">1.1. 撹拌シミュレーターの説明<a class="anchor-link" href="#1.1.-%E6%92%B9%E6%8B%8C%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E8%AA%AC%E6%98%8E">¶</a></h3><p>本チュートリアルでは、撹拌シミュレーターとして <code>MixingSimulator</code> を用います。以下は、撹拌機の概念図です。</p>
-<p><img alt="" src="../figures/fmqa_5_mixing/mixing.png"/></p>
-<p>シミュレーターで考慮する撹拌機には、合計で 5 つの設計パラメータ <code>x0, x1, x2, x3, x4</code> が設定されています。これらのパラメータをシミュレーターに入力すると、撹拌機の仕様が決定されます。液体中にある物質（黒色）が加えられた状態を初期状態とし、その撹拌機仕様に基づいて、一定時間にわたる撹拌がシミュレートされます。シミュレーションの結果として、混ざり具合（濃度の標準偏差）が出力されます。</p>
-<p>ここで、撹拌機の制約上、これらのパラメータの値域は以下の通りとします。</p>
+<h2 id="%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">問題設定<a class="anchor-link" href="#%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">¶</a></h2><h3 id="%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E6%B7%B7%E5%90%88%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">撹拌機の混合シミュレーション<a class="anchor-link" href="#%E6%92%B9%E6%8B%8C%E6%A9%9F%E3%81%AE%E6%B7%B7%E5%90%88%E3%82%B7%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3">¶</a></h3><p>撹拌機は、容器の中の液体を混ぜる装置で、混合が十分に進むと、どこを測っても濃度が揃います。</p>
+<p><img alt="撹拌機の概念図" src="../figures/fmqa_5_mixing/mixing.png"/></p>
+<p>本サンプルコードでは、撹拌機の設計パラメータを <code>x0</code> から <code>x4</code> までの 5 つの整数で表します。これらのパラメータが具体的に何を指すかは明示されていませんが、撹拌機の性能を左右する設計上の選択項目として捉えてください。設計パラメータをシミュレーターに渡すと、一定時間の撹拌がシミュレートされます。この時間は設計パラメータに依存せず、<code>simulate</code> の既定値により 50 で固定されています。シミュレーションの結果として濃度の標準偏差が出力され、完全に均一に撹拌された場合は 0 になります。目的は、この標準偏差を小さくする設計パラメータを探索することです。</p>
+<h3 id="%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E5%80%A4%E3%81%AE%E7%AF%84%E5%9B%B2">設計パラメータの値の範囲<a class="anchor-link" href="#%E8%A8%AD%E8%A8%88%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E5%80%A4%E3%81%AE%E7%AF%84%E5%9B%B2">¶</a></h3><p>撹拌機の制約上、設計パラメータの値の範囲は次のとおりです。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=484fee17">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7867,13 +7831,13 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 撹各設計パラメータの上限・下限値</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 設計パラメータの値の範囲</span>
 <span class="n">bounds</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"x0"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>  <span class="c1"># 2 &lt;= x0 &lt;= 10</span>
-    <span class="s2">"x1"</span><span class="p">:</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>  <span class="c1"># 5 &lt;= x1 &lt;= 20</span>
-    <span class="s2">"x2"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span>  <span class="c1"># 0 &lt;= x2 &lt;= 45</span>
-    <span class="s2">"x3"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>  <span class="c1"># 1 &lt;= x3 &lt;= 5</span>
-    <span class="s2">"x4"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>  <span class="c1"># 1 &lt;= x4 &lt;= 4</span>
+    <span class="s2">"x0"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+    <span class="s2">"x1"</span><span class="p">:</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="s2">"x2"</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+    <span class="s2">"x3"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="s2">"x4"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -7881,19 +7845,25 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f04a87a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>撹拌シミュレーター <code>MixingSimulator</code> の使用例は以下の通りです。</p>
-<p><code>MixingSimulator</code> のメソッド <code>simulate()</code> により、撹拌シミュレーションを実行し、最終的に得られた濃度場における濃度の標準偏差 <code>c_std</code> が返却されます。完全に均一に撹拌された場合、<code>c_std</code> はゼロとなります。また、メソッド <code>plot_evolution()</code> により、濃度場の時系列変化を表示することができます。</p>
-<p>以下のシミュレーション結果を見ると、時間の経過とともに徐々に撹拌過程が進行し、濃度分布の標準偏差も小さくなる様子が示されています。最終的に、0.031 という濃度の標準偏差が得られ、濃度分布としては比較的不均一な結果となっています。</p>
+<h2 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">ブラックボックス関数の定義<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">¶</a></h2><p>冒頭で述べた内部構造が未知の関数として、撹拌シミュレーターを取り上げます。これは本サンプルコードに付属しているため、ご自身で用意する必要はありません。背後にある流体現象の詳細には立ち入らず、入出力の関係のみに着目します。ローカル環境で実行する場合は、<code>utils/mixing.py</code> を次の構成でコピーしてください。</p>
+<p>├ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/fmqa_5_mixing.ipynb">fmqa_5_mixing.ipynb</a>（本サンプルプログラム）<br/>
+└ utils/<br/>
+     ├ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/utils/__init__.py">__init__.py</a> （空ファイル）<br/>
+     └ <a href="https://github.com/fixstars/amplify-examples/blob/main/notebooks/ja/examples/utils/mixing.py">mixing.py</a></p>
+<p>実際の撹拌機では、混合の進み具合を測るために実験やシミュレーションを毎回行う必要があります。1 回ごとの評価には時間がかかり、回数には限りがあります。そこで、評価回数を抑えながら、標準偏差の小さい設計パラメータを探します。</p>
+<p>Amplify-BBOpt では、ブラックボックス関数を <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.blackbox.html"><code>@blackbox</code></a> デコレーターで定義します。ブラックボックス関数のデフォルト引数に Amplify-BBOpt の決定変数を設定することで、決定変数とブラックボックス関数が関連付けられます。ここでは、5 つの設計パラメータに対応する整数決定変数を <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.IntegerVariable.html"><code>IntegerVariable</code></a> クラスで用意します。値の範囲は上で定義した <code>bounds</code> に従います。</p>
+<p>Amplify-BBOpt はブラックボックス関数の値を最小化します。本サンプルコードで最小化したいのは、設計パラメータを与えて撹拌した後の濃度の標準偏差です。この値をそのまま返す関数を <code>mixing_objective</code> として定義します。標準偏差を最小化すれば、混合が十分に進む設計パラメータを見つけられます。本サンプルコードでは、この関数を目的関数と呼び、決定変数を与えたときに目的関数が返す値を目的関数値と呼びます。</p>
+<p><code>mixing_objective</code> の中身は、撹拌シミュレーター <code>MixingSimulator</code> です。実際の評価では、ここを混合実験や高精度な流体シミュレーションに置き換えても、同じ手順で最適化できます。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=32c9b119">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7901,51 +7871,25 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">utils.mixing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixingSimulator</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerVariable</span><span class="p">,</span> <span class="n">blackbox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">utils.mixing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixingSimulator</span>
 
-<span class="c1"># 各設計パラメータ値域の中間値を使用</span>
-<span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x4</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">bounds</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="c1"># 各設計パラメータに対応する整数決定変数</span>
+<span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">IntegerVariable</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bounds</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
 
-<span class="c1"># 与えられたパラメータ値でシミュレーターを初期化</span>
-<span class="n">simulator</span> <span class="o">=</span> <span class="n">MixingSimulator</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x4</span><span class="p">)</span>
 
-<span class="c1"># 時刻 500 までの撹拌シミュレーションを実施し、濃度の標準偏差 c_std を取得</span>
-<span class="n">c_std</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
-
-<span class="c1"># 結果表示</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_std</span><span class="si">=:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>  <span class="c1"># 撹拌後の濃度の標準偏差</span>
-<span class="n">simulator</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="n">num_snaps</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># 撹拌過程の濃度分布の時系列変化をプロット</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=216783c5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="bbfunc"></a></p>
-<h3 id="1.2.-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">1.2. ブラックボックス関数の実装<a class="anchor-link" href="#1.2.-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">¶</a></h3><p>上記で説明したシミュレーター <code>MixingSimulator</code> に基づいて、ブラックボックス関数を実装します。以下のブラックボックス関数 <code>blackbox</code> では、5 つの設計パラメータを引数として受け取り、ある時間長さ (<code>duration</code>) のシミュレーションを実施、その結果得られる結果（最終的な物質濃度の標準偏差）を返却します。</p>
-<p>本チュートリアルでは、撹拌後の濃度の標準偏差を最小とするような設計パラメータセットを探索することを目的とします。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=182969ad">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">blackbox</span><span class="p">(</span><span class="n">x0</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x3</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x4</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="n">MixingSimulator</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x4</span><span class="p">)</span>
-    <span class="n">c_std</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
-    <span class="n">s</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c_std</span><span class="si">=:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nd">@blackbox</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mixing_objective</span><span class="p">(</span>
+    <span class="n">x0</span><span class="o">=</span><span class="n">variables</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="n">x1</span><span class="o">=</span><span class="n">variables</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+    <span class="n">x2</span><span class="o">=</span><span class="n">variables</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+    <span class="n">x3</span><span class="o">=</span><span class="n">variables</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span>
+    <span class="n">x4</span><span class="o">=</span><span class="n">variables</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""設計パラメータで撹拌をシミュレートし、評価のたびに撹拌過程を描画して、濃度の標準偏差を返す。"""</span>
+    <span class="n">simulator</span> <span class="o">=</span> <span class="n">MixingSimulator</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">x3</span><span class="p">,</span> <span class="n">x4</span><span class="p">)</span>
+    <span class="n">c_std</span> <span class="o">=</span> <span class="n">simulator</span><span class="o">.</span><span class="n">simulate</span><span class="p">()</span>
+    <span class="n">simulator</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">c_std</span>
 </pre></div>
 </div>
@@ -7953,83 +7897,30 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=658bbe62">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="impl"></a></p>
-<h2 id="2.-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E5%AE%9F%E8%A3%85">2. ブラックボックス最適化のプログラム実装<a class="anchor-link" href="#2.-%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E5%AE%9F%E8%A3%85">¶</a></h2><p>本チュートリアルで考慮するブラックボックス最適化手法は、FMQA と呼ばれるイジングマシンを活用したブラックボックス最適化手法です。</p>
-<p>FMQA の処理フローは、<a href="https://amplify.fixstars.com/ja/demo/fmqa_0_algebra">こちらのチュートリアル</a>の通りですが、以下のサイクルに基づいて実施します。</p>
-<p>FMQA を含むブラックボックス最適化では、目的関数をブラックボックスとして取り扱うため、基本的にプログラム実装そのものを変更することなく応用することが可能です。したがって、ここで説明するブラックボックス最適化のプログラム実装については、必ずしも理解する必要はありません。</p>
-<p><img alt="" src="../figures/fmqa_5_mixing/typical_flow_jp.drawio.svg"/></p>
-<p><a id="var"></a></p>
-<h3 id="2.1.-%E6%B1%BA%E5%AE%9A%E5%A4%89%E6%95%B0%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%AE%E5%AE%9A%E7%BE%A9">2.1. 決定変数クラスの定義<a class="anchor-link" href="#2.1.-%E6%B1%BA%E5%AE%9A%E5%A4%89%E6%95%B0%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%AE%E5%AE%9A%E7%BE%A9">¶</a></h3><p>FMQA 中に活用されるイジングマシンが、直接扱える決定変数はバイナリ決定変数のみであるため、整数や実数などの非バイナリ決定変数を考慮する場合には、適切なエンコーディングを施す必要があります。本チュートリアルでは、以下で説明するドメインウォール・エンコーディングを考慮した整数決定クラスを定義し、非バイナリ決定変数を考慮します。</p>
-<p><a id="encoding"></a></p>
-<h4 id="2.1.1.-%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%81%AF">2.1.1. ドメインウォール・エンコーディングとは<a class="anchor-link" href="#2.1.1.-%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%BB%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%A8%E3%81%AF">¶</a></h4><p>ドメインウォール・エンコーディング (Domain-Wall Encoding) は、離散的な非バイナリ変数（たとえば、0〜k までの取りうる整数変数）をバイナリ変数に変換する手法の一つです。</p>
-<p>ある整数変数 $x$ が $\{0, 1, \dots, k\}$ の $(k+1)$ 通りの値を取るとします。</p>
-<p>ドメインウォール・エンコーディングでは、<strong>$k$ 個のバイナリ変数</strong> $q_1, q_2, \dots, q_k$ を用いて、次のように値を表現します：</p>
+<h2 id="Amplify-BBOpt-%E3%81%AB%E3%82%88%E3%82%8B-Kernel-QA-%E3%81%AE%E5%AE%9F%E8%A1%8C">Amplify-BBOpt による Kernel-QA の実行<a class="anchor-link" href="#Amplify-BBOpt-%E3%81%AB%E3%82%88%E3%82%8B-Kernel-QA-%E3%81%AE%E5%AE%9F%E8%A1%8C">¶</a></h2><p>Kernel-QA では、次のサイクルを繰り返して、目的関数値の小さい入力を探索します。</p>
+<ol>
+<li>カーネルモデルを用いて、これまでの評価結果からブラックボックス関数を近似するサロゲートモデルを学習します。</li>
+<li>サロゲートモデルの値をイジングマシンで最小化し、次に評価する入力を決めます。</li>
+<li>決めた入力でブラックボックス関数を評価し、その結果を教師データに追加します。</li>
+</ol>
+<p>Amplify-BBOpt では、この一連の処理がライブラリとして提供されており、主に次の 2 つのクラスを用いて実装できます。</p>
 <ul>
-<li>$x = i$ のとき、変数列 $\boldsymbol{q}$ の先頭から $i$ 個が <code>1</code>、残りが <code>0</code> となる</li>
-<li>つまり、<code>1 → 0</code> に切り替わる位置（ドメインウォール）が $x$ の値を表します</li>
+<li><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.KMTrainer.html"><code>KMTrainer</code></a>: サロゲートモデルの学習を担当します。</li>
+<li><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html"><code>Optimizer</code></a>: 上の最適化サイクルを担当します。<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/custom_cycle.html#optimization-steps">重複する解の回避などの処理</a>も内部で行われます。</li>
 </ul>
-<h4 id="%E4%BE%8B%EF%BC%9A$k-=-4$-%E3%81%AE%E5%A0%B4%E5%90%88">例：$k = 4$ の場合<a class="anchor-link" href="#%E4%BE%8B%EF%BC%9A$k-=-4$-%E3%81%AE%E5%A0%B4%E5%90%88">¶</a></h4><table>
-<thead>
-<tr>
-<th>$x$ の値</th>
-<th>エンコードされたビット列 $\boldsymbol{q}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td><code>[0, 0, 0, 0]</code></td>
-</tr>
-<tr>
-<td>1</td>
-<td><code>[1, 0, 0, 0]</code></td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>[1, 1, 0, 0]</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>[1, 1, 1, 0]</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>[1, 1, 1, 1]</code></td>
-</tr>
-</tbody>
-</table>
-<p>このように、整数値の表現は「壁の位置（ドメインウォール）」によって一意に決まります。上記では、最小値 0 の整数変数について説明していますが、最小値が非ゼロの整数変数や、離散化を考慮することで実数変数にも適用可能です。</p>
-<p><a id="integer_variable"></a></p>
-<h4 id="2.1.2.-%E6%95%B4%E6%95%B0%E6%B1%BA%E5%AE%9A%E5%A4%89%E6%95%B0%E3%82%AF%E3%83%A9%E3%82%B9-IntegerVariable-%E3%81%AE%E8%AA%AC%E6%98%8E">2.1.2. 整数決定変数クラス <code>IntegerVariable</code> の説明<a class="anchor-link" href="#2.1.2.-%E6%95%B4%E6%95%B0%E6%B1%BA%E5%AE%9A%E5%A4%89%E6%95%B0%E3%82%AF%E3%83%A9%E3%82%B9-IntegerVariable-%E3%81%AE%E8%AA%AC%E6%98%8E">¶</a></h4><p>以下に実装する整数決定変数クラス <code>IntegerVariable</code> は、Amplify SDK のバイナリ変数を内部的に利用し、ドメインウォール・エンコーディングを適用することで、整数決定変数を効率的に表現します。</p>
-<p><code>IntegerVariable</code> クラスの核となる機能は、整数値とバイナリ表現間の変換です。</p>
-<ul>
-<li><p><code>encode(self, x: int) -&gt; np.ndarray</code>:<br/>
-このメソッドは、引数として渡された整数値 <code>x</code> を、対応するドメインウォール・エンコーディングに基づくバイナリベクトル (NumPy 配列) に変換します。例えば、<code>bounds=(0, 5)</code> の変数で <code>x=3</code> をエンコードすると、<code>[1., 1., 1., 0., 0.]</code> のような配列が返されます。</p>
-</li>
-<li><p><code>decode(self, x: np.ndarray) -&gt; int</code>:<br/>
-このメソッドは、イジングマシンが計算したバイナリ変数の結果 (NumPy 配列) を受け取り、それを元の整数値にデコードします。ドメインウォール・エンコーディングに従い、配列内の 1 の数を数え、それに下限値を加えることで元の整数値を復元します。</p>
-</li>
-</ul>
-<p>また、<code>IntegerVariable</code> クラスは、以下の 2 つのプロパティを提供します。</p>
-<ul>
-<li><p><code>constraint</code>:<br/>
-このプロパティは、この整数変数で考慮されているドメインウォール制約を返します。最適化においては、この制約を考慮する必要があります。これにより、イジングマシンが、関連する変数変数 (以下の <code>binary_variables</code>) をドメインウォール・エンコーディングに従って扱います。</p>
-</li>
-<li><p><code>binary_variables</code>:<br/>
-この整数変数を構成する Amplify SDK のバイナリ変数ベクトルを返します。整数変数を直接バイナリ変数の組み合わせとして参照したい場合に利用できます。</p>
-</li>
-</ul>
-<p>下記の実装では、複数の <code>IntegerVariable</code> をまとめて管理する <code>Variables</code> も考慮されています。</p>
+<p><code>Optimizer</code> クラスには、ブラックボックス関数 (<code>mixing_objective</code>)、サロゲートモデルの学習器 (<code>KMTrainer</code> クラス)、ソルバークライアントを渡します。本サンプルコードでは、ソルバーに Amplify AE を用います。</p>
+<p>あわせて、小さな目的関数値同士のわずかな差をサロゲートモデルの学習で強調するため、<code>surrogate_data_transformer</code> 引数で教師データの目的関数値に <code>ExpScaler</code> を適用します。<code>ExpScaler</code> は目的関数値の指数変換により、最適解から遠い大きな値の学習への影響を抑えます。変換はサロゲートモデル内部に限られ、ブラックボックス関数が返す目的関数値は変わりません。</p>
+<p>サロゲートモデルの学習に必要な初期教師データは、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.add_random_training_data"><code>add_random_training_data</code></a> メソッドで追加します。その後、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.optimize"><code>optimize</code></a> メソッドで最適化サイクルを実行します。</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c56ffc9f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8037,557 +7928,200 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">amplify</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
 
-
-<span class="k">class</span><span class="w"> </span><span class="nc">IntegerVariable</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""ブラックボックス最適化のための整数決定変数クラス。ドメインウォール・エンコーディングによる整数のエンコードとデコードを行う。"""</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">variable_generator</span><span class="p">:</span> <span class="n">amplify</span><span class="o">.</span><span class="n">VariableGenerator</span>
-    <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span> <span class="o">=</span> <span class="n">bounds</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_q</span> <span class="o">=</span> <span class="n">variable_generator</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="s2">"Binary"</span><span class="p">,</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_constraint</span> <span class="o">=</span> <span class="n">amplify</span><span class="o">.</span><span class="n">domain_wall</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_q</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">constraint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">amplify</span><span class="o">.</span><span class="n">Constraint</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""整数決定変数のエンコーディングに必要な制約を返却"""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_constraint</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">binary_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">amplify</span><span class="o">.</span><span class="n">PolyArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""整数決定変数を構成する Amplify SDK のバイナリ変数ベクトルを返却"""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_q</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""決定変数値をエンコードし、バイナリ化する関数"""</span>
-        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x must be in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_q</span><span class="p">))</span>
-        <span class="n">ret</span><span class="p">[</span><span class="mi">0</span> <span class="p">:</span> <span class="n">x</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="k">return</span> <span class="n">ret</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""バイナリ値を整数決定変数値にデコードする関数"""</span>
-        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_q</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x must be of shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_q</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">Variables</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""複数の整数決定変数から構成されるリストを管理するクラス。"""</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variable_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">IntegerVariable</span><span class="p">]):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span> <span class="o">=</span> <span class="n">variable_list</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""決定変数値をエンコードし、バイナリ化する関数"""</span>
-        <span class="n">ret</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">var</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span><span class="p">):</span>
-            <span class="n">ret</span> <span class="o">+=</span> <span class="n">var</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ret</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""バイナリ値を整数決定変数値にデコードする関数"""</span>
-        <span class="n">ret</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">ista</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span><span class="p">:</span>
-            <span class="n">iend</span> <span class="o">=</span> <span class="n">ista</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">binary_variables</span><span class="p">)</span>
-            <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">var</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">ista</span><span class="p">:</span><span class="n">iend</span><span class="p">]))</span>
-            <span class="n">ista</span> <span class="o">=</span> <span class="n">iend</span>
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">constraints</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">amplify</span><span class="o">.</span><span class="n">ConstraintList</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""全ての整数決定変数のエンコーディングに必要な制約を返却"""</span>
-        <span class="k">return</span> <span class="n">amplify</span><span class="o">.</span><span class="n">ConstraintList</span><span class="p">([</span><span class="n">var</span><span class="o">.</span><span class="n">constraint</span> <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span><span class="p">])</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">binary_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">amplify</span><span class="o">.</span><span class="n">PolyArray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""全ての整数決定変数を構成する Amplify SDK のバイナリ変数ベクトルを返却"""</span>
-        <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([])</span>
-        <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span><span class="p">:</span>
-            <span class="n">ret</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">((</span><span class="n">ret</span><span class="p">,</span> <span class="n">var</span><span class="o">.</span><span class="n">binary_variables</span><span class="p">))</span>  <span class="c1"># type: ignore</span>
-        <span class="k">return</span> <span class="n">amplify</span><span class="o">.</span><span class="n">PolyArray</span><span class="p">(</span><span class="n">ret</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IntegerVariable</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_variable_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f76c466d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="fm"></a></p>
-<h3 id="2.2.-FM-%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%9F%E8%A3%85">2.2. FM モデル実装<a class="anchor-link" href="#2.2.-FM-%E3%83%A2%E3%83%87%E3%83%AB%E5%AE%9F%E8%A3%85">¶</a></h3><p>PyTorch を用いて、FM モデルを定義するクラス <code>TorchFM</code> を実装します（通常の機械学習モデルの実装と同様）。FM モデルは以下のような多項式で表される機械学習モデルです。ここで、$\boldsymbol{x}$ は変数、$d$ はブラックボックス関数への入力の長さを表す定数、$\boldsymbol{v}$、$\boldsymbol{w}$、$w_0$ はモデルのモデル係数（機械学習で言うところの重みやバイアス）、$k$ はパラメータのサイズを表すハイパーパラメータです。</p>
-<p>$$
-\begin{aligned}
-  f(\boldsymbol{x} | \boldsymbol{w}, \boldsymbol{v}) &amp;= 
-  \underset{\color{red}{\mathtt{out\_linear}}}{\underline{ w_0 + \sum_{i=1}^d w_i x_i} } + \underset{\color{red}{\mathtt{out\_quadratic}}}{\underline{\frac{1}{2}
-  \left[\underset{\color{red}{\mathtt{out\_1}}}{\underline{ \sum_{f=1}^k\left(\sum_{i=1}^d v_{i f} x_i\right)^2 }} - \underset{\color{red}{\mathtt{out\_2}}}{\underline{ \sum_{f=1}^k\sum_{i=1}^d v_{i f}^2 x_i^2 }} \right] }}
-\end{aligned}
-$$</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4b684b6d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-
-<span class="c1"># 乱数シードの固定</span>
-<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TorchFM</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""モデルを構築する</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            d (int): 入力ベクトルのサイズ</span>
-<span class="sd">            k (int): パラメータ k</span>
-<span class="sd">        """</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">k</span><span class="p">)))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,)))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w0</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(()))</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""入力 x を受け取って y の推定値を出力する"""</span>
-        <span class="n">out_linear</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span>
-        <span class="n">out_1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_quadratic</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span>
-
-        <span class="n">out</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="n">out_quadratic</span>
-        <span class="k">return</span> <span class="n">out</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""パラメータ v, w, w0 を出力する"""</span>
-        <span class="n">np_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">np_v</span><span class="p">,</span> <span class="n">np_w</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np_w0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=409c0388">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="train"></a></p>
-<h3 id="2.3.-%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">2.3. 機械学習関数の実装<a class="anchor-link" href="#2.3.-%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">¶</a></h3><p>次に、上記で定義した <code>TorchFM</code> モデルを機械学習するための関数 <code>train</code> を実装します。こちらも通常の機械学習と同様の手続きで処理を行いますが、ブラックボックス最適化において重要な FM モデルの性能指標として、学習済みモデルの予測値と真値との相関係数を別途表示しています。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=62755ffa">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorDataset</span><span class="p">,</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm.auto</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span><span class="p">,</span> <span class="n">trange</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""FM モデルの学習を行う</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        x (np.ndarray): 学習データ (入力ベクトル)</span>
-<span class="sd">        y (np.ndarray): 学習データ (出力値)</span>
-<span class="sd">        model (TorchFM): TorchFM モデル</span>
-<span class="sd">    """</span>
-
-    <span class="c1"># イテレーション数</span>
-    <span class="n">epochs</span> <span class="o">=</span> <span class="mi">2000</span>
-    <span class="c1"># モデルの最適化関数</span>
-    <span class="c1"># optimizer = torch.optim.AdamW([model.v, model.w, model.w0], lr=0.1)</span>
-    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># type: ignore</span>
-    <span class="c1"># 損失関数</span>
-    <span class="n">loss_func</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
-
-    <span class="c1"># データセットの用意</span>
-    <span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span> <span class="o">=</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">())</span>
-
-    <span class="n">dataset</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span><span class="p">)</span>
-
-    <span class="n">train_set</span><span class="p">,</span> <span class="n">valid_set</span> <span class="o">=</span> <span class="n">random_split</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">valid_set</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">valid_set</span> <span class="o">=</span> <span class="n">train_set</span>
-    <span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">valid_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">valid_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="c1"># 学習の実行</span>
-    <span class="n">min_loss</span> <span class="o">=</span> <span class="mf">1e18</span>  <span class="c1"># 損失関数の最小値を保存</span>
-    <span class="n">best_state</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>  <span class="c1"># モデルの最も良いパラメータを保存</span>
-
-    <span class="c1"># `range` の代わりに `tqdm` モジュールを用いて進捗を表示</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">epochs</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="c1"># 学習過程</span>
-        <span class="k">for</span> <span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-            <span class="n">pred_y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_train</span><span class="p">)</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">pred_y</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-
-        <span class="c1"># 検証過程</span>
-        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">for</span> <span class="n">x_valid</span><span class="p">,</span> <span class="n">y_valid</span> <span class="ow">in</span> <span class="n">valid_loader</span><span class="p">:</span>
-                <span class="n">out_valid</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_valid</span><span class="p">)</span>
-                <span class="n">loss</span> <span class="o">+=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">out_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">loss</span> <span class="o">&lt;</span> <span class="n">min_loss</span><span class="p">:</span>
-                <span class="c1"># 損失関数の値が更新されたらパラメータを保存</span>
-                <span class="n">best_state</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">())</span>
-                <span class="n">min_loss</span> <span class="o">=</span> <span class="n">loss</span>
-
-    <span class="c1"># モデルを学習済みパラメータで更新</span>
-    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">best_state</span><span class="p">)</span>
-
-    <span class="c1"># 学習された FM モデル予測値と真値との相関係数の表示</span>
-    <span class="nb">print</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">"corrcoef: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">model</span><span class="p">(</span><span class="n">x_tensor</span><span class="p">),</span><span class="w"> </span><span class="n">y_tensor</span><span class="p">)))[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
-    <span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abe3a7d5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="client"></a></p>
-<h3 id="2.4.-%E3%82%BD%E3%83%AB%E3%83%90%E3%83%BC%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A">2.4. ソルバークライアントの設定<a class="anchor-link" href="#2.4.-%E3%82%BD%E3%83%AB%E3%83%90%E3%83%BC%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A">¶</a></h3><p>ブラックボックス最適化で活用するイジングマシン（ソルバークライアント）を設定します。今回は、Fixstars Amplify Annealing Engine (Amplify AE) を用います。ローカル環境等で実行する場合は、無料で取得可能な Fixstars Amplify の API トークンを入力してください。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5014a7c4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExpScaler</span><span class="p">,</span> <span class="n">KMTrainer</span><span class="p">,</span> <span class="n">Optimizer</span>
 
 <span class="c1"># ソルバークライアントを Amplify AE に設定</span>
 <span class="n">client</span> <span class="o">=</span> <span class="n">AmplifyAEClient</span><span class="p">()</span>
-<span class="c1"># ローカル環境等で実行する場合はコメントを外して Amplify AEのアクセストークンを入力してください</span>
-<span class="c1"># client.token = "AE/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
-<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d90110ea">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="opt"></a></p>
-<h3 id="2.5.-%E3%82%A4%E3%82%B8%E3%83%B3%E3%82%B0%E3%83%9E%E3%82%B7%E3%83%B3%E3%81%AB%E3%82%88%E3%82%8B%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E5%AE%9F%E8%A3%85">2.5. イジングマシンによる最適化の実装<a class="anchor-link" href="#2.5.-%E3%82%A4%E3%82%B8%E3%83%B3%E3%82%B0%E3%83%9E%E3%82%B7%E3%83%B3%E3%81%AB%E3%82%88%E3%82%8B%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E5%AE%9F%E8%A3%85">¶</a></h3><p>ここでは、上記 <code>train</code> 関数で学習した学習済み FM モデルを最適化するための関数を定義します。手順としては、</p>
-<ol>
-<li>学習済み FM モデルのモデル係数に基づき、FM モデルと数学的に等価な QUBO モデルを Amplify SDK の決定変数を用いて構築。</li>
-<li>構築した QUBO モデルをイジングマシンにより最適化</li>
-<li>最適化結果を返却</li>
-</ol>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8b30b9a0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span><span class="p">,</span> <span class="n">solve</span><span class="p">,</span> <span class="n">Poly</span>
+<span class="c1"># ローカル環境などで実行する場合は、コメントを外して Amplify AE のアクセストークンを入力してください</span>
+<span class="c1"># client.token = "AE/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
 
-<span class="c1"># 決定変数の生成</span>
-<span class="n">gen</span> <span class="o">=</span> <span class="n">amplify</span><span class="o">.</span><span class="n">VariableGenerator</span><span class="p">()</span>
+<span class="c1"># Amplify AE による最小化 1 回あたりの実行時間を 1 秒に設定</span>
+<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 
-<span class="n">var_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">IntegerVariable</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">variable_generator</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bounds</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
-<span class="n">variables</span> <span class="o">=</span> <span class="n">Variables</span><span class="p">(</span><span class="n">var_list</span><span class="p">)</span>
+<span class="c1"># 乱数シードの固定</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
 
-<span class="c1"># 上記の2行は以下と同じ処理</span>
-<span class="c1"># x0 = IntegerVariable(bounds=bounds["x0"], variable_generator=gen)</span>
-<span class="c1"># x1 = IntegerVariable(bounds=bounds["x1"], variable_generator=gen)</span>
-<span class="c1"># x2 = IntegerVariable(bounds=bounds["x2"], variable_generator=gen)</span>
-<span class="c1"># x3 = IntegerVariable(bounds=bounds["x3"], variable_generator=gen)</span>
-<span class="c1"># x4 = IntegerVariable(bounds=bounds["x4"], variable_generator=gen)</span>
-<span class="c1"># variables = Variables([x0, x1, x2, x3, x4])</span>
+<span class="c1"># 初期教師データの数</span>
+<span class="n">N0</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="c1"># Kernel-QA のサイクル実行回数</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">40</span>
 
-<span class="c1"># 決定変数エンコーディングに必要な制約条件</span>
-<span class="n">constraints</span> <span class="o">=</span> <span class="n">variables</span><span class="o">.</span><span class="n">constraints</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">anneal</span><span class="p">(</span><span class="n">torch_model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""FM モデルのパラメータを受け取り、それらのパラメータにより記述される FM モデルの最小値を与える x を求める"""</span>
-
-    <span class="c1"># TorchFM からパラメータ v, w, w0 を取得</span>
-    <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">w0</span> <span class="o">=</span> <span class="n">torch_model</span><span class="o">.</span><span class="n">get_parameters</span><span class="p">()</span>
-
-    <span class="c1"># Amplify のバイナリ決定変数を取得</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">variables</span><span class="o">.</span><span class="n">binary_variables</span>
-
-    <span class="c1"># FM モデルと等価な QUBO モデル（目的関数）を作成</span>
-    <span class="n">out_linear</span> <span class="o">=</span> <span class="n">w0</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">out_1</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># type: ignore</span>
-    <span class="n">out_2</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">objective</span><span class="p">:</span> <span class="n">Poly</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-
-    <span class="c1"># Amplify モデルを定義</span>
-    <span class="n">amplify_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="n">constraints</span><span class="p">)</span>
-
-    <span class="c1"># 最小化を実行（構築したモデルと、始めに作ったソルバークライアントを引数として渡す）</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">amplify_model</span><span class="p">,</span> <span class="n">client</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">solutions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No solution was found."</span><span class="p">)</span>
-
-    <span class="c1"># モデルを最小化する入力ベクトル（最適設計パラメータ候補）を返却</span>
-    <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16a962a4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="data"></a></p>
-<h3 id="2.6.-%E5%88%9D%E6%9C%9F%E5%AD%A6%E7%BF%92%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">2.6. 初期学習データを生成する関数の実装<a class="anchor-link" href="#2.6.-%E5%88%9D%E6%9C%9F%E5%AD%A6%E7%BF%92%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9F%E8%A3%85">¶</a></h3><p>乱数に基づき生成した入力ベクトルを使ってブラックボックス関数を評価します。このように得られた <code>n_0</code> 個の入出力ペアを初期学習データとして採用します。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9ae2bcdf">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_random_input</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-    <span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">v_min</span><span class="p">,</span> <span class="n">v_max</span> <span class="ow">in</span> <span class="n">bounds</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-        <span class="n">x</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="n">v_min</span><span class="p">,</span> <span class="n">v_max</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">init_training_data</span><span class="p">(</span><span class="n">num_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-    <span class="c1"># n0 個の 長さ d の入力値を乱数を用いて作成</span>
-    <span class="n">data</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_samples</span><span class="p">):</span>
-        <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">generate_random_input</span><span class="p">())</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-
-    <span class="c1"># 入力値の重複が発生していたらランダムに値を変更して回避する</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">while</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">num_samples</span><span class="p">:</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">generate_random_input</span><span class="p">()))</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-    <span class="c1"># blackbox 関数を評価して入力値に対応する n0 個の出力を得る</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_samples</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_samples</span><span class="p">):</span>
-        <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">blackbox</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
-
-
-<span class="n">n_0</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># 初期教師データの数</span>
-<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">init_training_data</span><span class="p">(</span><span class="n">num_samples</span><span class="o">=</span><span class="n">n_0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78857ede">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="exec"></a></p>
-<h2 id="3.-%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E5%AE%9F%E8%A1%8C">3. 最適化の実行<a class="anchor-link" href="#3.-%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AE%E5%AE%9F%E8%A1%8C">¶</a></h2><p>これまでに実装した関数やクラスを使って、<code>n</code> サイクルからなるブラックボックス最適化を実行します。以下のコードでは、目的関数を評価できる回数 <code>n = 5</code> 回としています。これは、実行時間制限のある本デモ・チュートリアル環境における最低限の動作確認のための設定となります。本来のブラックボックス最適化の為の実行条件・実行例は、『<a href="#example">FMQA 実行例</a>』をご覧ください。</p>
-<p>実行に際しては、まず、初期学習データの入力ベクトルをエンコードし、バイナリ値へ変換します。FM モデルの学習データはバイナリ化したもの <code>x_encoded</code> を考慮しますが、ブラックボックス関数の評価時には整数決定変数へデコードしたもの <code>x_hat_decoded</code> を考慮しています。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b6ba7057">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># FMQA サイクルの実行回数</span>
-<span class="n">n</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># 最低限の動作確認のため 5 回</span>
-
-<span class="c1"># 初期学習データ (x) をバイナリ値にエンコーディング</span>
-<span class="n">x_encoded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">variables</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
-
-<span class="c1"># N 回のイテレーションを実行</span>
-<span class="c1"># `range` の代わりに `tqdm` モジュールを用いて進捗を表示</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-    <span class="c1"># 機械学習モデルの作成</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">TorchFM</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x_encoded</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-
-    <span class="c1"># モデル学習の実行</span>
-    <span class="n">train</span><span class="p">(</span><span class="n">x_encoded</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># 学習済みモデルの最小値を与える入力ベクトルの値（バイナリ値にエンコード済み）を取得</span>
-    <span class="n">x_hat</span> <span class="o">=</span> <span class="n">anneal</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># x_hat が学習データ内サンプルと同一の場合はランダムに再生成</span>
-    <span class="k">while</span> <span class="p">(</span><span class="n">x_hat</span> <span class="o">==</span> <span class="n">x_encoded</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="n">x_hat_random</span> <span class="o">=</span> <span class="n">generate_random_input</span><span class="p">()</span>
-        <span class="n">x_hat</span> <span class="o">=</span> <span class="n">variables</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">x_hat_random</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>  <span class="c1"># type: ignore</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">"deduplication"</span><span class="p">)</span>
-
-    <span class="c1"># バイナリ決定変数値を整数決定変数値にデコード</span>
-    <span class="n">x_hat_decoded</span> <span class="o">=</span> <span class="n">variables</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">x_hat</span><span class="p">)</span>
-
-    <span class="c1"># 推定された入力ベクトルを用いてブラックボックス関数を評価</span>
-    <span class="n">y_hat</span> <span class="o">=</span> <span class="n">blackbox</span><span class="p">(</span><span class="o">*</span><span class="n">x_hat_decoded</span><span class="p">)</span>
-
-    <span class="c1"># 評価した値をデータセットに追加</span>
-    <span class="n">x_encoded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x_encoded</span><span class="p">,</span> <span class="n">x_hat</span><span class="p">))</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">y_hat</span><span class="p">)</span>
-
-    <span class="n">tqdm</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FMQA cycle </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: found y = </span><span class="si">{</span><span class="n">y_hat</span><span class="si">}</span><span class="s2">; current best = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b947d169">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="eval"></a></p>
-<h2 id="4.-%E6%9C%80%E9%81%A9%E5%8C%96%E7%B5%90%E6%9E%9C%E3%81%A8%E5%B1%A5%E6%AD%B4%E3%81%AE%E8%A9%95%E4%BE%A1">4. 最適化結果と履歴の評価<a class="anchor-link" href="#4.-%E6%9C%80%E9%81%A9%E5%8C%96%E7%B5%90%E6%9E%9C%E3%81%A8%E5%B1%A5%E6%AD%B4%E3%81%AE%E8%A9%95%E4%BE%A1">¶</a></h2><p><a id="plot"></a></p>
-<h3 id="4.1.-%E7%B5%90%E6%9E%9C%E3%81%AE%E3%83%97%E3%83%AD%E3%83%83%E3%83%88">4.1. 結果のプロット<a class="anchor-link" href="#4.1.-%E7%B5%90%E6%9E%9C%E3%81%AE%E3%83%97%E3%83%AD%E3%83%83%E3%83%88">¶</a></h3><p>以下は、初期学習データ生成過程および最適化サイクルにおける目的関数評価値の推移をプロットする関数です。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fe98f32e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-
-<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">()</span>
-
-<span class="c1"># 初期教師データ生成のブラックボックス関数の評価値</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">n_0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[:</span><span class="n">n_0</span><span class="p">],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span>
+<span class="c1"># Kernel-QA を実行する Optimizer を構築</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Optimizer</span><span class="p">(</span>
+    <span class="n">blackbox</span><span class="o">=</span><span class="n">mixing_objective</span><span class="p">,</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">KMTrainer</span><span class="p">(),</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">surrogate_data_transformer</span><span class="o">=</span><span class="n">ExpScaler</span><span class="p">(),</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="c1"># FMQA サイクルのブラックボックス関数の評価値</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[</span><span class="n">n_0</span><span class="p">:],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="c1"># 初期教師データとして N0 点のランダムな入力とその目的関数値を追加</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">add_random_training_data</span><span class="p">(</span><span class="n">num_data</span><span class="o">=</span><span class="n">N0</span><span class="p">)</span>
 
-<span class="c1"># 目的関数の最小値の更新履歴</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">n_0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span>
-    <span class="p">[</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">y</span><span class="p">[:</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n_0</span> <span class="o">+</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)],</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
-<span class="p">)</span>
-
-
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of iterations"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"f(x)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-2</span><span class="p">,</span> <span class="mf">2e-1</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best objective: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best solution: </span><span class="si">{</span><span class="n">variables</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">x_encoded</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">y</span><span class="p">)])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># Kernel-QA のサイクルを N 回実行</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">num_iterations</span><span class="o">=</span><span class="n">N</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b57edd02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="example"></a></p>
-<h3 id="4.2.-FMQA-%E5%AE%9F%E8%A1%8C%E4%BE%8B">4.2. FMQA 実行例<a class="anchor-link" href="#4.2.-FMQA-%E5%AE%9F%E8%A1%8C%E4%BE%8B">¶</a></h3><p>一般的に、<code>AmplifyAEClient</code> で採用されているヒューリスティクスというアルゴリズムの原理上、得られる解に完全な再現性はありませんが、本サンプルコードを実行した際に得られる、典型的な実行結果を以下に紹介します。</p>
-<p>下図は、<code>n = 50</code> とした場合の実行例で、最適化履歴（ブラックボックス関数値の推移および最良解の更新履歴）を示します。</p>
-<p><img alt="" src="../figures/fmqa_5_mixing/output_n50_history.png"/></p>
-<p>各最適化サイクルにおける目的関数値の増減はありますが、平均的には最適化サイクルと共により均一に撹拌される設計パラメータが探索されている様子が示されています。本実行例では、最終的な最良解として、濃度の標準偏差 0.014 が得られており、その設計パラメータにおける撹拌過程も以下に示します。</p>
-<p><img alt="" src="../figures/fmqa_5_mixing/output_n50_simulation.png"/></p>
+<p>上のセルの実行後、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.training_data"><code>optimizer.training_data</code></a> 属性には、$N_0 + N = 50$ 回のブラックボックス関数の評価における入力および出力が保存されています。</p>
+<p><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/result.html#id2"><code>optimizer.best</code></a> 属性からは、目的関数値の最小値を与える入力とその値が得られます。次のセルでは、最良の設計パラメータと目的関数値を表示します。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 最良の設計パラメータを整数に変換し、目的関数値とともに表示</span>
+<span class="n">best_values</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">optimizer</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best design: </span><span class="si">{</span><span class="p">[</span><span class="n">best_values</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">bounds</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best objective: </span><span class="si">{</span><span class="n">optimizer</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">objective</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E5%80%A4%E3%81%AE%E6%8E%A8%E7%A7%BB">目的関数値の推移<a class="anchor-link" href="#%E7%9B%AE%E7%9A%84%E9%96%A2%E6%95%B0%E5%80%A4%E3%81%AE%E6%8E%A8%E7%A7%BB">¶</a></h3><p>評価ごとの目的関数値をプロットします。初期教師データを青色で、Kernel-QA のサイクルで評価した値を赤色で、それまでの最小値を黒色の線で示します。初期教師データの区間は灰色の網掛けで示します。
+実行結果の例は<a href="#execution_example">サンプルコード実行例</a>に示します。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+
+<span class="c1"># 評価ごとの目的関数値</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">training_data</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">evals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+<span class="c1"># 初期教師データの区間を網掛けで示す</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_vrect</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">N0</span><span class="p">,</span> <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"initial training data"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Kernel-QA cycle"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">y</span><span class="p">),</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+    <span class="n">line_color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span>
+    <span class="n">line_shape</span><span class="o">=</span><span class="s2">"hv"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"best so far"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="c1"># 小さな目的関数値の差を見やすくするため、y 軸を片対数にする</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"black-box function evaluations"</span><span class="p">,</span>
+    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"objective (concentration std)"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%E6%9C%80%E8%89%AF%E8%A7%A3%E3%81%AE%E6%92%B9%E6%8B%8C%E9%81%8E%E7%A8%8B">最良解の撹拌過程<a class="anchor-link" href="#%E6%9C%80%E8%89%AF%E8%A7%A3%E3%81%AE%E6%92%B9%E6%8B%8C%E9%81%8E%E7%A8%8B">¶</a></h3><p>各最適化サイクルにおいて、Amplify-BBOpt が選択する設計パラメータは、必ずしも目的関数値を最小化する設計パラメータとは限りません。一方で、サイクルを重ねることにより、それまでの最小値が更新される場合もあります。ここでは、目的関数値が最小となった設計パラメータについて、撹拌の進み方を 5 つの時刻の濃度分布で示します。各図の <code>std</code> はその時刻の濃度の標準偏差で、値が小さいほど濃度は均一に近い状態です。次のセルでは、最良の設計パラメータで目的関数 <code>mixing_objective</code> を評価し、撹拌過程を描画します。
+実行結果の例は<a href="#execution_example">サンプルコード実行例</a>に示します。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 最良の設計パラメータで再評価し、撹拌過程を描画する</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">mixing_objective</span><span class="p">(</span><span class="o">**</span><span class="n">best_values</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="execution_example"></a></p>
+<h3 id="%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">サンプルコード実行例<a class="anchor-link" href="#%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">¶</a></h3><p>Amplify AE で得られる解には完全な再現性がないため、実行するたびに設計パラメータと目的関数値は変わる可能性があります。本サンプルコードを実行したときに得られる出力の例を次に示します。</p>
+<p><img alt="目的関数値の推移の例" src="../figures/fmqa_5_mixing/output_n50_history.png"/></p>
+<p>続いて、最良の設計パラメータでの撹拌過程を示します。撹拌が進むにつれて濃度分布が均一に近づきます。</p>
+<p><img alt="撹拌過程の例" src="../figures/fmqa_5_mixing/output_n50_simulation.png"/></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E7%99%BA%E5%B1%95">まとめと発展<a class="anchor-link" href="#%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E7%99%BA%E5%B1%95">¶</a></h2><p>本サンプルコードでは、5 つの設計パラメータを持つ撹拌シミュレーターをブラックボックスとして扱い、<code>KMTrainer</code> を用いた Kernel-QA で濃度の標準偏差が小さくなる設計を探しました。ただし、Amplify AE の解には完全な再現性がないため、得られる設計パラメータと目的関数値は実行ごとに変わる可能性があります。サロゲートモデルやイジングマシンの詳細は、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/">Amplify-BBOpt のドキュメント</a>を参照してください。</p>
+<p>本サンプルコードは、次のように発展させることができます。</p>
+<ul>
+<li>評価方法を置き換える。<code>MixingSimulator</code> を実際の混合実験や高精度な流体シミュレーションに置き換えます。ブラックボックス関数を差し替えるだけで、Kernel-QA の部分はそのまま使えます。</li>
+<li>設計パラメータと値の範囲を合わせる。<code>x0</code> から <code>x4</code> を自分の装置の設計項目に置き換え、<code>bounds</code> には実際に選べる値の範囲を入れます。得られる解はこの範囲に収まるので、その設計はそのまま装置で実現できます。</li>
+<li>決定変数の型を選ぶ。Amplify-BBOpt は整数変数のほかに、バイナリ変数、実数変数、離散変数に対応しています。詳細は<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/variable.html">決定変数の作成</a>を参照してください。</li>
+<li>制約を加える。<code>Optimizer</code> の <code>constraints</code> 引数に制約条件を渡すと、その条件を満たす設計だけが解として得られます。制約条件の書き方は<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/constraint.html">制約条件</a>を参照してください。</li>
+<li>サロゲートモデルを変える。<code>Optimizer</code> に <code>KMTrainer</code> の代わりに <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.FMTrainer.html"><code>FMTrainer</code></a> を渡すと、Factorization Machine でブラックボックス関数を近似します。</li>
+</ul>
 </div>
 </div>
 </div>

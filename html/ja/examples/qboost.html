@@ -7834,9 +7834,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bunch</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_iris</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">Bunch</span>
 
 <span class="n">iris_dataset</span><span class="p">:</span> <span class="n">Bunch</span> <span class="o">=</span> <span class="n">load_iris</span><span class="p">()</span>  <span class="c1"># type: ignore</span>
 <span class="n">data</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">iris_dataset</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">iris_dataset</span><span class="p">[</span><span class="s2">"target"</span><span class="p">])</span>
@@ -7865,8 +7865,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
 
 <span class="n">num_classes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">label</span><span class="p">))</span>
 
@@ -8068,7 +8068,7 @@ a.anchor-link {
     <span class="n">accuracy</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">y_test</span><span class="p">[</span><span class="n">l</span><span class="p">],</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">predictions_vote</span><span class="p">)</span>
 
     <span class="c1"># クラスごとの正解率を表示</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Majority vote of weak classifiers class </span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">accuracy</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Majority vote of weak classifiers class </span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">accuracy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"多数決"</span><span class="p">][</span><span class="sa">f</span><span class="s2">"class </span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="mi">100</span>
 </pre></div>
 </div>
@@ -8088,7 +8088,7 @@ a.anchor-link {
     <span class="n">tmp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">test_predictions_of_classifiers</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">m_vote</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">accuracy</span> <span class="o">=</span> <span class="n">metrics</span><span class="o">.</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_true</span><span class="o">=</span><span class="n">y_test_tmp</span><span class="p">,</span> <span class="n">y_pred</span><span class="o">=</span><span class="n">m_vote</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Majority vote of weak classifiers: </span><span class="si">{</span><span class="n">accuracy</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Majority vote of weak classifiers: </span><span class="si">{</span><span class="n">accuracy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"多数決"</span><span class="p">][</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="mi">100</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"多数決"</span><span class="p">][</span><span class="s2">"num_classifiers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">num_classes</span> <span class="o">*</span> <span class="n">num_classifiers</span>
 </pre></div>
@@ -8233,8 +8233,8 @@ Quantum Adiabatic Algorithm</a></p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve</span> <span class="k">as</span> <span class="n">amplify_solve</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve</span> <span class="k">as</span> <span class="n">amplify_solve</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">spins</span><span class="p">):</span>
@@ -8360,7 +8360,9 @@ Quantum Adiabatic Algorithm</a></p>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_classes</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost(step 1) class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>  <span class="c1"># クラスごとの正解率を表示</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"QBoost(step 1) class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span>
+    <span class="p">)</span>  <span class="c1"># クラスごとの正解率を表示</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"QBoost(step 1)"</span><span class="p">][</span><span class="sa">f</span><span class="s2">"class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
 
 <span class="n">results</span><span class="p">[</span><span class="s2">"QBoost(step 1)"</span><span class="p">][</span><span class="s2">"num_classifiers"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
@@ -8412,7 +8414,7 @@ Quantum Adiabatic Algorithm</a></p>
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Calculate accuracy</span>
 <span class="n">m_vote</span><span class="p">,</span> <span class="n">accuracy</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">(</span><span class="n">test_pred</span><span class="p">,</span> <span class="n">valid_acc</span><span class="p">,</span> <span class="n">y_test_tmp</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost(step 1): </span><span class="si">{</span><span class="n">accuracy</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost(step 1): </span><span class="si">{</span><span class="n">accuracy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
 <span class="n">results</span><span class="p">[</span><span class="s2">"QBoost(step 1)"</span><span class="p">][</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="mi">100</span>
 </pre></div>
 </div>
@@ -8677,7 +8679,7 @@ Adiabatic Quantum Optimization</a></p>
 <span class="p">)</span>
 
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_classes</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"QBoost(step 2)"</span><span class="p">][</span><span class="sa">f</span><span class="s2">"class </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="o">=</span> <span class="n">test_acc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
     <span class="c1"># print("precision", metrics.precision_score(y_true=y_test[i], y_pred=predictions_qboost[i])*100)</span>
     <span class="c1"># print("recall", metrics.recall_score(y_true=y_test[i], y_pred=predictions_qboost[i])*100)</span>
@@ -8710,7 +8712,7 @@ Adiabatic Quantum Optimization</a></p>
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">if</span> <span class="n">num_classes</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
     <span class="n">m_vote</span><span class="p">,</span> <span class="n">accuracy</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">(</span><span class="n">test_pred</span><span class="p">,</span> <span class="n">valid_acc</span><span class="p">,</span> <span class="n">y_test_tmp</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost(step 2): </span><span class="si">{</span><span class="n">accuracy</span><span class="o">*</span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"QBoost(step 2): </span><span class="si">{</span><span class="n">accuracy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
     <span class="n">results</span><span class="p">[</span><span class="s2">"QBoost(step 2)"</span><span class="p">][</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accuracy</span> <span class="o">*</span> <span class="mi">100</span>
 </pre></div>
 </div>

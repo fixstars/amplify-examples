@@ -1,4 +1,8 @@
 **/*.egg-info
 **/__pycache__
-notebooks/.ipynb_checkpoints/*
 Pipfile.lock
+tmp/
+*.local.md
+.env
+.venv/
+**/.ipynb_checkpoints/

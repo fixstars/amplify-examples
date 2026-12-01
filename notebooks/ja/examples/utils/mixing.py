@@ -12,7 +12,7 @@ class MixingSimulator:
         self,
         n_blades: int = 10,
         blade_length: float = 10,
-        offset_angle_deg: float = 0,
+        stagger_amount: float = 0,
         eps_radius: float = 10,
         n_layers=2,
         grid_size: int = 50,
@@ -22,6 +22,7 @@ class MixingSimulator:
 
         # 移流拡散シミュレーションに関係する初期化
         self._diff = 0.1
+        self._dx = 1.0
         self._c: np.ndarray | None = None
         self._std: list[float] = []
 
@@ -30,14 +31,14 @@ class MixingSimulator:
         self._u: np.ndarray | None = None
         self._v: np.ndarray | None = None
         self._set_velocity_field(
-            n_blades, blade_length, offset_angle_deg, eps_radius, n_layers
+            n_blades, blade_length, stagger_amount, eps_radius, n_layers
         )
 
     def _set_velocity_field(
         self,
         n_blades: int = 10,
         blade_length: float = 10,
-        offset_angle_deg: float = 0,
+        stagger_amount: float = 0,
         eps_radius: float = 10,
         n_layers=2,
     ) -> None:
@@ -47,9 +48,11 @@ class MixingSimulator:
 
         for i in range(1, n_layers + 1):
             for j in range(n_blades * i):
-                # inner angle between vortex-like structures at each layer
-                theta = 2 * np.pi * j / n_blades / i + np.radians(offset_angle_deg)
-                # distance to vortex-like structures at each layer
+                # 隣り合う羽根で角度オフセットの符号を交互に変える
+                # 各層の渦状構造の間の角度
+                stagger = (-1) ** j * stagger_amount * np.pi / (20 * n_blades * i)
+                theta = 2 * np.pi * j / n_blades / i + stagger
+                # 各層の渦状構造の中心座標
                 bx = self._grid_size / 2 + i * blade_length * np.cos(theta)
                 by = self._grid_size / 2 + i * blade_length * np.sin(theta)
 
@@ -62,8 +65,12 @@ class MixingSimulator:
                 u_total += -factor * dy
                 v_total += factor * dx
         urms = np.sqrt(0.5 * (u_total.std() ** 2 + v_total.std() ** 2))
-        self._u = u_total * self._target_urms / urms
-        self._v = v_total * self._target_urms / urms
+        u = u_total * self._target_urms / urms
+        v = v_total * self._target_urms / urms
+        self._u = u
+        self._v = v
+        # frozen flow field に対する固定の時間刻み
+        self._dt = 0.3 * self._dx / max(np.abs(u).max(), np.abs(v).max())
 
     def _initialize_concentration(self) -> np.ndarray:
         x_center = self._grid_size / 2
@@ -88,8 +95,8 @@ class MixingSimulator:
         assert self._v is not None
         assert self._c is not None
 
-        dx = dy = 1.0
-        dt = 0.3 * min(dx, dy) / max(np.abs(self._u).max(), np.abs(self._v).max())
+        dx = dy = self._dx
+        dt = self._dt
 
         # 移流項（1次精度風上）
         adv_x = np.zeros_like(self._c)
@@ -121,43 +128,55 @@ class MixingSimulator:
         # ノイマン境界条件
         apply_neumann_bc(self._c)
 
-        # 濃度の再初期化
+        # 濃度を 0 から 1 の範囲に収め、平均濃度を初期値に戻す
         self._c = np.clip(self._c, 0, 1)
         self._c = self._c * self.initial_mean / self._c.mean()
 
-    def simulate(self, duration: int, num_frames=100) -> float:
-        """移流拡散シミュレーションを duration の時間長さ実行し、最終的な濃度の標準偏差を返却する関数。"""
+    def simulate(self, time: float = 50.0, num_frames=100) -> float:
+        """移流拡散シミュレーションを物理時間 time の長さだけ実行し、最終的な濃度の標準偏差を返却する関数。
+        内部では time を round(time / dt) ステップに換算して計算する。
+        plot_evolution() は time の 0, 0.1, 0.2, 0.4, 1 倍の時刻に最も近い記録を描く。
+        time が 10 より短いと、隣り合う図が同じステップを描くことがある。num_frames は 10 の倍数とする。
+        """
+        n_steps = max(1, round(time / self._dt))
+        # 目標時刻ごとに、その時刻に最も近いステップを記録点にする
+        snap_steps: dict[int, float] = {0: 0.0}
+        for i in range(1, num_frames + 1):
+            t = time * i / num_frames
+            snap_steps[min(n_steps, max(1, round(t / self._dt)))] = t
         self._c = self._initialize_concentration()
         assert self._c is not None
-        self._c_hist: dict[int, tuple[float, np.ndarray]] = {
-            0: (self._c.std(), self._c.copy())
+        self._c_hist: dict[float, tuple[float, np.ndarray]] = {
+            0.0: (self._c.std(), self._c.copy())
         }
 
-        for ts in range(duration):
+        for ts in range(n_steps):
             self._step()
             assert self._c is not None
             c_std = self._c.std()
             self._std.append(c_std)
-            if (ts + 1) % (duration // num_frames) == 0:
-                self._c_hist[ts + 1] = (c_std, self._c.copy())
+            if ts + 1 in snap_steps:
+                self._c_hist[snap_steps[ts + 1]] = (c_std, self._c.copy())
 
         return c_std
 
-    def plot_evolution(self, num_snaps=5) -> None:
+    def plot_evolution(self) -> None:
         """濃度の時間発展をプロットする関数。"""
 
-        def plot(i: int, ax) -> QuadMesh:
+        def plot(t: float, ax) -> QuadMesh:
+            i = min(self._c_hist, key=lambda k: abs(k - t))
             mesh = ax.pcolormesh(
                 self._X,
                 self._Y,
-                list(self._c_hist.values())[i][1],
+                self._c_hist[i][1],
                 cmap="gray_r",
                 vmin=0,
                 vmax=0.5,
             )
-            ax.set_title(f"time: {list(self._c_hist.keys())[i]}", fontsize=8)
+            # タイトルは要求時刻、図は最も近い記録時刻の濃度場
+            ax.set_title(f"t = {t:g}", fontsize=8)
             ax.annotate(
-                f"std: {list(self._c_hist.values())[i][0]:.3f}",
+                f"std: {self._c_hist[i][0]:.3f}",
                 xy=(0.05, 0.85),
                 xycoords="axes fraction",
                 fontsize=8,
@@ -169,25 +188,11 @@ class MixingSimulator:
             ax.set_yticks([])
             return mesh
 
-        cols = 5
-        rows = int(np.ceil(num_snaps / cols))
-        _, axes = plt.subplots(rows, cols, figsize=(1.5 * cols, 1.5 * rows))
-        axes = np.atleast_1d(axes).flatten()
+        t_end = max(self._c_hist)
+        times = [t_end * f for f in (0.0, 0.1, 0.2, 0.4, 1.0)]
+        fig, axes = plt.subplots(1, len(times), figsize=(1.5 * len(times), 1.5))
+        for t, ax in zip(times, axes, strict=True):
+            plot(t, ax)
 
-        n = len(self._c_hist)
-        std_min = np.min([v[0] for v in self._c_hist.values()])
-        std_max = np.max([v[0] for v in self._c_hist.values()])
-        std_delta = (std_max - std_min) / (num_snaps - 1)
-
-        i_snap = 0
-        for i in range(n - 1):
-            std_left = list(self._c_hist.values())[i + 1][0]
-            std_right = list(self._c_hist.values())[i][0]
-            std_val = std_min + std_delta * (num_snaps - i_snap - 1)
-            if i == 0 or std_left <= std_val <= std_right:
-                plot(i, axes[i_snap])
-                i_snap += 1
-                if i_snap >= num_snaps - 1:
-                    break
-        plot(n - 1, axes[num_snaps - 1])
         plt.show()
+        plt.close(fig)

@@ -7802,9 +7802,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E8%B6%85%E9%9B%BB%E5%B0%8E%E6%9D%90%E6%96%99%E3%81%AE%E6%8E%A2%E7%B4%A2">ブラックボックス最適化によるモデル超電導材料の探索<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E8%B6%85%E9%9B%BB%E5%B0%8E%E6%9D%90%E6%96%99%E3%81%AE%E6%8E%A2%E7%B4%A2">¶</a></h1><p>ブラックボックス最適化の効果的な活用方法を理解していただくために、本サンプルコードでは、疑似的な材料から構成される超電導材料の探索を例題として取り扱います。本サンプルコードでは、非線形なモデル代数式に基づいて、材料探索を行いますが、モデル代数式の代わりに、高精度なシミュレーションや実験計測結果を用いても同様のステップで様々な材料探索に関する FMQA 最適化を行うことが可能で、その場合、本サンプルコードをほぼそのまま活用いただけます。</p>
-<p>ブラックボックス最適化 FMQA の基本知識については、『<a href="https://amplify.fixstars.com/ja/demo/fmqa_0_algebra">量子アニーリング・イジングマシンによるブラックボックス最適化</a>』をご覧ください。</p>
-<p>また、FMQA を活用したより応用的なモデルケースとして、流体工学、化学プラント、都市交通などの様々な領域の課題に対する FMQA のサンプルプログラムを公開しています。<a href="https://amplify.fixstars.com/ja/demo#blackbox">こちら</a>からご覧ください。</p>
+<h1 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E8%B6%85%E4%BC%9D%E5%B0%8E%E5%90%88%E9%87%91%E3%81%AE%E7%B5%84%E6%88%90%E6%8E%A2%E7%B4%A2">ブラックボックス最適化による超伝導合金の組成探索<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E6%9C%80%E9%81%A9%E5%8C%96%E3%81%AB%E3%82%88%E3%82%8B%E8%B6%85%E4%BC%9D%E5%B0%8E%E5%90%88%E9%87%91%E3%81%AE%E7%B5%84%E6%88%90%E6%8E%A2%E7%B4%A2">¶</a></h1><p>ブラックボックス最適化の効果的な活用方法をご理解いただくために、本サンプルコードでは、超伝導合金の組成探索を例題として取り扱います。9 種類の金属元素の配合量を変えながら、臨界温度が高くなる組成を探索します。臨界温度の評価には、物理の傾向を模した簡略なモデルを用います。このモデルの代わりに高精度なシミュレーションや実測データを用いる場合でも、同様の手順でブラックボックス最適化が可能です。</p>
+<p>本サンプルコードでは、ブラックボックス最適化ライブラリ <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/">Amplify-BBOpt</a> を用います。Amplify-BBOpt は、量子インスパイアード技術を活用してブラックボックス最適化問題を効率的に解く Python ライブラリで、Factorization Machine をサロゲートモデルに用いる FMQA (Factorization Machine with Quadratic-optimization Annealing) をはじめとする手法を提供します。</p>
+<p>FMQA の基本知識については、『<a href="https://amplify.fixstars.com/ja/demo/fmqa_0_algebra">量子アニーリング・イジングマシンによるブラックボックス最適化</a>』をご覧ください。</p>
+<p>また、FMQA を活用したより応用的なモデルケースとして、流体工学、化学プラント、都市交通などのさまざまな領域の課題に対するサンプルプログラムを公開しています。<a href="https://amplify.fixstars.com/ja/demo#blackbox">こちら</a>からご覧ください。</p>
 </div>
 </div>
 </div>
@@ -7815,9 +7816,49 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">問題設定<a class="anchor-link" href="#%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">¶</a></h2><h3 id="%E8%B6%85%E9%9B%BB%E5%B0%8E%E6%9D%90%E6%96%99%E3%81%AE%E6%8E%A2%E7%B4%A2%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA">超電導材料の探索シナリオ<a class="anchor-link" href="#%E8%B6%85%E9%9B%BB%E5%B0%8E%E6%9D%90%E6%96%99%E3%81%AE%E6%8E%A2%E7%B4%A2%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA">¶</a></h3><p>超電導技術は、リニアモーターカーに代表される輸送分野や計測分野、エネルギー分野においての活用が期待される技術で、現在様々な超電導材料の開発が行われています。しかし、現在確認されている超電導材料において、超電導状態に転移する温度（臨界温度）は一般的に絶対温度 0 K（ケルビン）付近であるため、その活用は高コストで、現状社会的な応用範囲は限られています。したがって、高温超電導材料の探索が求められています。</p>
-<p>通常、（より高温の臨界温度を有する）超電導材料の探索には、知見や経験に基づき数々の材料を選択・合成し、その合成材料の臨界温度を計測により評価するというプロセスを繰り返す、試行錯誤を行います。この合成と臨界温度の評価は非常に高時間コストと考えられます。本サンプルコードでは、この探索に対してブラックボックス最適化手法の 1 つである FMQA を活用し、比較的少ない評価回数で最適解に近い材料の組み合わせを求めます。</p>
-<p>本サンプルコードでは、FMQA による材料探索の解説のために、疑似的な材料から構成される超電導材料の探索を例題として取り扱い、臨界温度の評価には模擬的な臨界温度モデルを用います。従って、以下で紹介する臨界温度モデル及び取得される材料の組み合わせは、必ずしも物理的な正確性を持たないことに注意してください。</p>
+<h2 id="%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">問題設定<a class="anchor-link" href="#%E5%95%8F%E9%A1%8C%E8%A8%AD%E5%AE%9A">¶</a></h2><h3 id="%E8%B6%85%E4%BC%9D%E5%B0%8E%E5%90%88%E9%87%91%E3%81%AE%E6%8E%A2%E7%B4%A2%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA">超伝導合金の探索シナリオ<a class="anchor-link" href="#%E8%B6%85%E4%BC%9D%E5%B0%8E%E5%90%88%E9%87%91%E3%81%AE%E6%8E%A2%E7%B4%A2%E3%82%B7%E3%83%8A%E3%83%AA%E3%82%AA">¶</a></h3><p>超伝導は、ある温度より低い温度で電気抵抗がゼロになる現象です。この温度を臨界温度と呼びます。超伝導技術は、リニアモーターカーに代表される輸送分野や、MRI などの計測分野、エネルギー分野での活用が期待されています。しかし、多くの超伝導材料は臨界温度が極低温であるため、冷却に大きなコストがかかります。したがって、より高い臨界温度を示す材料の探索が求められています。</p>
+<p>本サンプルコードでは、金属元素を混ぜ合わせた合金を探索の対象とします。実際に、ニオブとチタンの合金 (NbTi) は MRI の超伝導磁石に使われています。合金の性質は、各元素の配合量の比（組成）で変わります。通常、組成の探索は、試料の作製と臨界温度の測定を繰り返す試行錯誤によって進められ、膨大な時間を要します。本サンプルコードでは、ブラックボックス最適化手法の 1 つである FMQA を活用し、少ない評価回数で臨界温度の高い組成を探索します。</p>
+<h3 id="%E6%8E%A2%E7%B4%A2%E3%81%99%E3%82%8B%E7%B5%84%E6%88%90">探索する組成<a class="anchor-link" href="#%E6%8E%A2%E7%B4%A2%E3%81%99%E3%82%8B%E7%B5%84%E6%88%90">¶</a></h3><p>候補とする元素は、次の 9 種類の金属です。</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>元素</th>
+<th>記号</th>
+<th>元素</th>
+<th>記号</th>
+<th>元素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ti</td>
+<td>チタン</td>
+<td>V</td>
+<td>バナジウム</td>
+<td>Mo</td>
+<td>モリブデン</td>
+</tr>
+<tr>
+<td>Zr</td>
+<td>ジルコニウム</td>
+<td>Nb</td>
+<td>ニオブ</td>
+<td>W</td>
+<td>タングステン</td>
+</tr>
+<tr>
+<td>Hf</td>
+<td>ハフニウム</td>
+<td>Ta</td>
+<td>タンタル</td>
+<td>Re</td>
+<td>レニウム</td>
+</tr>
+</tbody>
+</table>
+<p>各元素の配合量を 0 から 4 までの整数で表し、配合量の比を合金の組成とします。例えば、Ti が 1、Nb が 1、ほかの元素が 0 の場合は、Ti と Nb を 1 : 1 で混ぜた合金を表します。配合量が Ti 2、Nb 2 の場合も同じ組成になり、臨界温度モデルが返す値も同じになります。ただし、本サンプルコードでは配合量の組み合わせごとに別の候補として扱います。配合量の組み合わせは、すべての配合量が 0 の場合を除いて $5^9 - 1$ 通り、約 195 万通りです。</p>
+<p>本サンプルコードでは、FMQA による材料探索を解説するため、物理的な傾向を模した簡易的な臨界温度モデルを採用しています。したがって、このモデルで得られた組成と臨界温度は、実在の合金でそのまま再現されるとは限らない点にご留意ください。</p>
 </div>
 </div>
 </div>
@@ -7828,7 +7869,17 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E3%82%BD%E3%83%AB%E3%83%90%E3%83%BC%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A">ソルバークライアントの設定<a class="anchor-link" href="#%E3%82%BD%E3%83%AB%E3%83%90%E3%83%BC%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A">¶</a></h2><p>まず、FMQA の最適化サイクル中に用いるソルバーを設定します。本サンプルプログラムでは、Amplify AE を用います。</p>
+<h2 id="%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E5%AE%9A%E7%BE%A9">臨界温度モデルの定義<a class="anchor-link" href="#%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E5%AE%9A%E7%BE%A9">¶</a></h2><p>ブラックボックス最適化の題材として臨界温度モデル <code>critical_temperature()</code> を取り上げます。背後にある物性物理学の詳細には立ち入らず、入出力の関係のみに着目します。本モデルにおける合金の臨界温度は、次の 3 段階で計算します。</p>
+<ol>
+<li><strong>元素の値を平均する。</strong> 各元素のデバイ温度 $\theta_D$（原子の振動のしやすさを表す温度）と価電子数 $v$ を、配合量の比で平均します。また、電子格子結合定数 $\lambda$（超伝導の起こりやすさを表す値）から状態密度の寄与を除いた値 $\eta_i$ も、同じように平均します。</li>
+<li><strong>状態密度から電子格子結合定数を求める。</strong> 遷移金属の合金の臨界温度は、原子 1 個あたりの価電子数の平均（以下、平均の価電子数）によって大きく変わります。平均の価電子数が 4.7 付近または 6.5 付近のとき、臨界温度は高くなる傾向にあります（Matthias 則）。この傾向は、フェルミ準位の状態密度 $N$ が価電子数によって増減することから生じます。$\lambda$ は $N$ に比例する（Hopfield 式）ので、本モデルでは、元素の d バンドの形が共通で、電子の数だけが変わると考えます（剛体バンド模型）。そして、$\lambda = N(\bar v) \sum_i c_i \eta_i$ とします。ここで、$c_i$ は元素 $i$ の配合量の比、$\bar v$ は平均の価電子数、$\eta_i = \lambda_i / N(v_i)$ です。単体の元素では、$\lambda$ は元素の値 $\lambda_i$ に戻ります。</li>
+<li><strong>McMillan 式で臨界温度を計算する。</strong> 超伝導の理論に基づく次の近似式を用います。ここで、$\mu^* = 0.13$ はクーロン擬ポテンシャルと呼ばれる定数です。</li>
+</ol>
+<p>$$
+T_c = \frac{\theta_D}{1.45} \exp\left[ -\frac{1.04 (1 + \lambda)}{\lambda - \mu^* (1 + 0.62 \lambda)} \right]
+$$</p>
+<p>$\lambda$ が小さく、式の分母が正でない組成は、超伝導にならないものとして臨界温度を 0 とします。</p>
+<p>各元素のデバイ温度には、<a href="https://materialsproject.org/">Materials Project</a> が第一原理計算で求めた値を用います。電子格子結合定数は、単体の元素の臨界温度の実測値（<a href="https://srd.nist.gov/jpcrdreprint/1.555540.pdf#page=8">NIST の評価値</a>、Roberts 1976, Table 1(a)、p.588）から McMillan 式を逆に解いて求めた値です。状態密度 $N(v)$ には、概形を表で与えます。この概形は、価電子数 4.7 付近と 6.5 付近に山を、6 付近に谷を持ちます。これは、高エントロピー合金の臨界温度が価電子数に対して示す傾向（<a href="https://doi.org/10.1073/pnas.1615926113">von Rohr et al. 2016</a>、<a href="https://doi.org/10.1103/PhysRevMaterials.3.090301">Sun and Cava 2019</a>）に合わせて決めた形です。特定の物質の計算値や測定値ではありません。McMillan 式の係数 1.45、1.04、0.62 は、<a href="https://doi.org/10.1103/PhysRev.167.331">McMillan 1968</a> が実験値に合わせて定めた経験的な値です。Ti、Zr、Hf、Re の単体は hcp 構造ですが、本モデルでは bcc 構造の状態密度で近似します。</p>
 </div>
 </div>
 </div>
@@ -7840,539 +7891,293 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ruff: file-ignore[print, missing-terminal-punctuation]</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+
+<span class="c1"># 候補元素</span>
+<span class="n">elements</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ti"</span><span class="p">,</span> <span class="s2">"Zr"</span><span class="p">,</span> <span class="s2">"Hf"</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">,</span> <span class="s2">"Nb"</span><span class="p">,</span> <span class="s2">"Ta"</span><span class="p">,</span> <span class="s2">"Mo"</span><span class="p">,</span> <span class="s2">"W"</span><span class="p">,</span> <span class="s2">"Re"</span><span class="p">]</span>
+<span class="c1"># デバイ温度 [K]</span>
+<span class="n">debye_temperature</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">417.7</span><span class="p">,</span> <span class="mf">264.6</span><span class="p">,</span> <span class="mf">243.5</span><span class="p">,</span> <span class="mf">360.5</span><span class="p">,</span> <span class="mf">224.9</span><span class="p">,</span> <span class="mf">252.5</span><span class="p">,</span> <span class="mf">452.4</span><span class="p">,</span> <span class="mf">368.1</span><span class="p">,</span> <span class="mf">414.7</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="c1"># 電子格子結合定数</span>
+<span class="n">coupling_constant</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">0.378</span><span class="p">,</span> <span class="mf">0.424</span><span class="p">,</span> <span class="mf">0.355</span><span class="p">,</span> <span class="mf">0.620</span><span class="p">,</span> <span class="mf">0.906</span><span class="p">,</span> <span class="mf">0.651</span><span class="p">,</span> <span class="mf">0.416</span><span class="p">,</span> <span class="mf">0.292</span><span class="p">,</span> <span class="mf">0.465</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="c1"># 価電子数</span>
+<span class="n">valence_electrons</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
+
+<span class="c1"># McMillan 式 (McMillan, Phys. Rev. 167, 331 (1968)) の経験的な係数</span>
+<span class="n">MCMILLAN_PREFACTOR</span> <span class="o">=</span> <span class="mf">1.45</span>
+<span class="n">MCMILLAN_EXPONENT</span> <span class="o">=</span> <span class="mf">1.04</span>
+<span class="n">MCMILLAN_MU_FACTOR</span> <span class="o">=</span> <span class="mf">0.62</span>
+<span class="c1"># クーロン擬ポテンシャル。遷移金属で一般的な値</span>
+<span class="n">MU_STAR</span> <span class="o">=</span> <span class="mf">0.13</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mcmillan_temperature</span><span class="p">(</span><span class="n">theta</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">lam</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""McMillan 式で臨界温度 [K] を計算する。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        theta: デバイ温度 [K]</span>
+<span class="sd">        lam: 電子格子結合定数</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        臨界温度 [K]。分母が正でない場合は超伝導にならないとみなして 0 を返す</span>
+<span class="sd">    """</span>
+    <span class="n">denom</span> <span class="o">=</span> <span class="n">lam</span> <span class="o">-</span> <span class="n">MU_STAR</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">MCMILLAN_MU_FACTOR</span> <span class="o">*</span> <span class="n">lam</span><span class="p">)</span>
+    <span class="n">safe_denom</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">denom</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">denom</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">tc</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">theta</span> <span class="o">/</span> <span class="n">MCMILLAN_PREFACTOR</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">MCMILLAN_EXPONENT</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">lam</span><span class="p">)</span> <span class="o">/</span> <span class="n">safe_denom</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">denom</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tc</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="c1"># フェルミ準位の状態密度 [states/eV/atom] の概形。価電子数の関数として表す。</span>
+<span class="c1"># 合金の臨界温度が価電子数 4.7 と 6.5 付近で高くなる傾向に合わせて決めた値で、</span>
+<span class="c1"># 特定の物質の計算値や測定値ではない</span>
+<span class="n">dos_valence</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">4.3</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.3</span><span class="p">,</span> <span class="mf">5.6</span><span class="p">,</span> <span class="mf">5.9</span><span class="p">,</span> <span class="mf">6.1</span><span class="p">,</span> <span class="mf">6.3</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">,</span> <span class="mf">6.8</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">dos_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">]</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">density_of_states</span><span class="p">(</span><span class="n">vec</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""価電子数からフェルミ準位の状態密度を返す（剛体バンド模型）。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        vec: 価電子数。配合量の比で平均した値、または各元素の価電子数の配列</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        フェルミ準位の状態密度 [states/eV/atom]</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">vec</span><span class="p">,</span> <span class="n">dos_valence</span><span class="p">,</span> <span class="n">dos_value</span><span class="p">)</span>
+
+
+<span class="c1"># 電子格子結合定数から状態密度の寄与を除いた値</span>
+<span class="n">coupling_per_dos</span> <span class="o">=</span> <span class="n">coupling_constant</span> <span class="o">/</span> <span class="n">density_of_states</span><span class="p">(</span><span class="n">valence_electrons</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">average_valence</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""配合量から平均の価電子数を計算する。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: 各元素の配合量。最後の軸が元素に対応する</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        平均の価電子数</span>
+<span class="sd">    """</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">amounts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span>
+        <span class="n">amounts</span> <span class="o">@</span> <span class="n">valence_electrons</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">total</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">critical_temperature</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""配合量から臨界温度 [K] を計算する。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: 各元素の配合量。最後の軸が元素に対応する</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        臨界温度 [K]</span>
+<span class="sd">    """</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">amounts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">amounts</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">amounts</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="c1"># 1. 元素の値を配合量の比で平均する</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">debye_temperature</span>
+    <span class="n">vec</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">valence_electrons</span>
+    <span class="n">eta</span> <span class="o">=</span> <span class="n">ratio</span> <span class="o">@</span> <span class="n">coupling_per_dos</span>
+
+    <span class="c1"># 2. 平均の価電子数で決まる状態密度を掛けて、電子格子結合定数を求める</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="n">density_of_states</span><span class="p">(</span><span class="n">vec</span><span class="p">)</span> <span class="o">*</span> <span class="n">eta</span>
+
+    <span class="c1"># 3. McMillan 式で臨界温度を計算する</span>
+    <span class="k">return</span> <span class="n">mcmillan_temperature</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>単体の元素の臨界温度を計算して、逆算した定数と式の整合を確認します。例えば、ニオブ (Nb) の計算値は NIST の評価値 9.25 K とほぼ一致します。また、NbTi は Nb と Ti を原子数で約 4 : 6 の比に混ぜた合金です。その計算値は約 8.8 K で、実測値のおよそ 9〜10 K よりやや低くなります。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">elements</span><span class="p">):</span>
+    <span class="n">amounts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span>
+    <span class="n">amounts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">amounts</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+
+<span class="n">nbti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span>
+<span class="n">nbti</span><span class="p">[</span><span class="n">elements</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Nb"</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">nbti</span><span class="p">[</span><span class="n">elements</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Ti"</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Nb2Ti3: </span><span class="si">{</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">nbti</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">ブラックボックス関数の定義<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">¶</a></h2><p>臨界温度は、実際には試料を作製して測定する必要があり、その実施には毎回多大なコスト（時間・費用）を要します。本サンプルコードでは測定の代わりに、上で定義した <code>critical_temperature()</code> を用いて評価します。ただし、この関数はあくまでも実験やシミュレーションの代用です。そのため、内部構造やパラメータは未知のもの（ブラックボックス）とみなし、評価コストの観点から呼び出し回数にも上限があるものとして扱います。</p>
+<p>Amplify-BBOpt では、ブラックボックス関数を <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.blackbox.html"><code>@blackbox</code></a> デコレーターで定義します。ブラックボックス関数のデフォルト引数に Amplify-BBOpt の決定変数を設定することで、決定変数とブラックボックス関数が関連付けられます。ここでは、各元素の配合量を表す <a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.IntegerVariable.html"><code>IntegerVariable</code></a> クラスの整数決定変数を、元素の数だけ用意します。値の範囲は 0 から 4 までです。</p>
+<p>Amplify-BBOpt はブラックボックス関数の値を最小化します。そこで、定義する関数 <code>supercon_blackbox</code> は臨界温度の負値を返します。臨界温度の負値を最小化することは、臨界温度を最大化することと同じです。本サンプルコードでは、この関数を目的関数と呼び、決定変数を与えたときに目的関数が返す値を目的関数値と呼びます。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">IntegerVariable</span><span class="p">,</span> <span class="n">blackbox</span>
+
+<span class="c1"># 各元素の配合量を表す整数決定変数。値の範囲は 0 から 4 まで</span>
+<span class="n">variables</span> <span class="o">=</span> <span class="p">[</span><span class="n">IntegerVariable</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">elements</span><span class="p">]</span>
+
+
+<span class="nd">@blackbox</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">supercon_blackbox</span><span class="p">(</span>
+    <span class="n">x</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">variables</span><span class="p">,</span>  <span class="c1"># pyright: ignore[reportArgumentType]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""与えられた配合量に対し、臨界温度の負値を返す。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x: 各元素の配合量</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        臨界温度の負値</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="o">-</span><span class="nb">float</span><span class="p">(</span><span class="n">critical_temperature</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>FMQA の効果を比べるために、まず配合量をランダムに選んで 50 回評価し、得られる臨界温度を確認します。50 回は、後で FMQA に与える評価回数と同じです。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 乱数シードの固定</span>
+<span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+<span class="c1"># ランダムな配合量で 50 回評価</span>
+<span class="n">random_x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">)))</span>
+<span class="n">random_tc</span> <span class="o">=</span> <span class="n">critical_temperature</span><span class="p">(</span><span class="n">random_x</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Max critical temperature (random): </span><span class="si">{</span><span class="n">random_tc</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean critical temperature (random): </span><span class="si">{</span><span class="n">random_tc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Amplify-BBOpt-%E3%81%AB%E3%82%88%E3%82%8B-FMQA-%E3%81%AE%E5%AE%9F%E8%A1%8C">Amplify-BBOpt による FMQA の実行<a class="anchor-link" href="#Amplify-BBOpt-%E3%81%AB%E3%82%88%E3%82%8B-FMQA-%E3%81%AE%E5%AE%9F%E8%A1%8C">¶</a></h2><p>FMQA では、次のサイクルを繰り返して、目的関数値の小さい入力を探索します。</p>
+<ol>
+<li>Factorization Machine (FM) を用いて、これまでの評価結果からブラックボックス関数を近似するサロゲートモデルを学習します。</li>
+<li>サロゲートモデルの値をイジングマシンで最小化し、次に評価する入力を決めます。</li>
+<li>決めた入力でブラックボックス関数を評価し、その結果を教師データに追加します。</li>
+</ol>
+<p>Amplify-BBOpt では、この一連の処理がライブラリとして提供されており、主に次の 2 つのクラスを用いて実装できます。</p>
+<ul>
+<li><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.FMTrainer.html"><code>FMTrainer</code></a>: サロゲートモデルの学習を担当します。</li>
+<li><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html"><code>Optimizer</code></a>: 上の最適化サイクルを担当します。<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/custom_cycle.html#optimization-steps">重複する解の回避などの処理</a>も内部で行われます。</li>
+</ul>
+<p><code>Optimizer</code> クラスには、ブラックボックス関数 (<code>supercon_blackbox</code>)、サロゲートモデルの学習器 (<code>FMTrainer</code> クラス)、ソルバークライアントを渡します。本サンプルコードでは、ソルバーに Amplify AE を用います。サロゲートモデルの学習に必要な初期教師データは、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.add_random_training_data"><code>add_random_training_data</code></a> メソッドで追加します。その後、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.optimize"><code>optimize</code></a> メソッドで最適化サイクルを実行します。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplifyAEClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">amplify_bbopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">FMTrainer</span><span class="p">,</span> <span class="n">Optimizer</span>
 
 <span class="c1"># ソルバークライアントを Amplify AE に設定</span>
 <span class="n">client</span> <span class="o">=</span> <span class="n">AmplifyAEClient</span><span class="p">()</span>
-<span class="c1"># ローカル環境等で実行する場合はコメントを外して Amplify AEのアクセストークンを入力してください</span>
+<span class="c1"># ローカル環境等で実行する場合はコメントを外して Amplify AE のアクセストークンを入力してください</span>
 <span class="c1"># client.token = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
-<span class="c1"># 最適化の実行時間を 2 秒に設定</span>
-<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">ブラックボックス関数の定義<a class="anchor-link" href="#%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E9%96%A2%E6%95%B0%E3%81%AE%E5%AE%9A%E7%BE%A9">¶</a></h2><p>本サンプルコードでは、多くの種類の材料から、いくつかの材料を組み合わせを上手く選択し、それらの合成で生成された超電導材料の臨界温度を最大化する最適化を実施します。</p>
-<p>一般的に、臨界温度は実験計測で評価するしかなく、その実施には毎回比較的大きなコスト（時間・費用）が必要です。本サンプルコードでは、臨界温度の計測の代わりに、以下の模擬的な臨界温度モデル <code>supercon_temperature()</code> を用いて評価を行いますが、この関数はあくまでも実験やシミュレーションの代用であり、その中身やパラメータについては未知であるとして扱い、コストの観点から <code>supercon_temperature()</code> を呼ぶ回数にも制限があるものとして取り扱います。</p>
-<p>以下の <code>make_blackbox_func</code> は、FMQAにおける目的関数でもあるブラックボックス関数 <code>blackbox</code> 関数を作成し返却する関数です。また、ブラックボックス関数 <code>blackbox</code> では、<code>supercon_temperature()</code> を実行し、得られた臨界温度の負値を返却します。</p>
-<p>本サンプルでは、この臨界温度の負値を最小化するように最適化を進めます。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="c1"># 乱数シードの固定</span>
-<span class="n">seed</span> <span class="o">=</span> <span class="mi">1234</span>
-<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="c1"># Amplify AE による 1 回の最小化の実行時間を 1 秒に設定</span>
+<span class="n">client</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">time_limit_ms</span> <span class="o">=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">milliseconds</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 
-
-<span class="k">def</span><span class="w"> </span><span class="nf">make_blackbox_func</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""入力が長さ d のバリナリ値のベクトルで出力が float であるような関数を返却する"""</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">set_properties</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""（ランダムに決定した）材料物性係数を返却する"""</span>
-        <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">ratio</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.2</span>
-        <span class="n">table1</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e5</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.23</span><span class="p">)</span>
-        <span class="n">table2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">ratio</span>
-        <span class="n">table3</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">lognormal</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span> <span class="o">*</span> <span class="n">ratio</span>
-        <span class="k">return</span> <span class="n">table1</span><span class="p">,</span> <span class="n">table2</span><span class="p">,</span> <span class="n">table3</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">supercon_temperature</span><span class="p">(</span>
-        <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">debye_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">state_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-        <span class="n">interaction_table</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""与えられた材料の組合せ（長さ d のバリナリ値のベクトル）に対し、臨界温度を計算し返却する（シミュレーションや実験の代わり）"""</span>
-        <span class="n">debye_temperature</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">debye_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">state_density</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">state_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">interaction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">interaction_table</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="n">crit_temp</span> <span class="o">=</span> <span class="n">debye_temperature</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">state_density</span> <span class="o">/</span> <span class="n">interaction</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">crit_temp</span>
-
-    <span class="c1"># 係数テーブルの準備</span>
-    <span class="n">debye_temperature_table</span><span class="p">,</span> <span class="n">state_density_table</span><span class="p">,</span> <span class="n">interaction_table</span> <span class="o">=</span> <span class="n">set_properties</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
-
-    <span class="c1"># ブラックボックス関数の定義</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">blackbox</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""与えられた材料の組合せ（長さ d のバリナリ値のベクトル）に対し、超電導臨界温度の負値を返却する"""</span>
-        <span class="k">assert</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">(</span><span class="n">d</span><span class="p">,)</span>  <span class="c1"># x は要素数 d の一次元配列</span>
-        <span class="n">t_c</span> <span class="o">=</span> <span class="n">supercon_temperature</span><span class="p">(</span>
-            <span class="n">x</span><span class="p">,</span> <span class="n">debye_temperature_table</span><span class="p">,</span> <span class="n">state_density_table</span><span class="p">,</span> <span class="n">interaction_table</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="o">-</span><span class="n">t_c</span>
-
-    <span class="k">return</span> <span class="n">blackbox</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>試しに、上記で定義したブラックボックス関数 <code>blackbox(x)</code>（実験やシミュレーションの代わり）を用いて、ランダムに選択した材料から合成される超電導材料の臨界温度を評価します。ここで、<code>num_materials</code> は選択対象となる材料の数で、入力のバイナリベクトル <code>x</code> は、サイズ <code>num_materials</code> のバイナリベクトルです。</p>
-<p>例えば、5 種類の材料から最初と最後の材料を選択して合成する、という場合、入力ベクトルは <code>x = [1, 0, 0, 0, 1]</code> となります。この場合、選択の仕方（組み合わせ）は、$2^5-1=31$ 通りあります。<code>num_materials = 100</code> の場合、組み合わせの数は、$10^{30}$ 通り程度存在し、全探索的な方法は困難と考えられます。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">num_materials</span> <span class="o">=</span> <span class="mi">100</span>  <span class="c1"># 決定変数のサイズ（材料選択肢の数）</span>
-
-
-<span class="n">blackbox_func</span> <span class="o">=</span> <span class="n">make_blackbox_func</span><span class="p">(</span><span class="n">num_materials</span><span class="p">)</span>
-
-<span class="c1"># ランダムな入力 x で ブラックボックス関数を n_cycle 回評価し、得られた最小目的関数値と平均目的関数値を出力。</span>
-<span class="n">n_cycle</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">obj_min</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># 臨界温度の負値の最小値を格納する変数</span>
-<span class="n">obj_mean</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># 臨界温度の負値の平均値を計算する変数</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_cycle</span><span class="p">):</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">num_materials</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">continue</span>
-    <span class="n">obj</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">obj_min</span> <span class="o">&gt;</span> <span class="n">obj</span><span class="p">:</span>
-        <span class="n">obj_min</span> <span class="o">=</span> <span class="n">obj</span>
-    <span class="n">obj_mean</span> <span class="o">+=</span> <span class="n">obj</span>
-<span class="n">obj_mean</span> <span class="o">/=</span> <span class="n">n_cycle</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Minimum objective function value: </span><span class="si">{</span><span class="n">obj_min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean objective function value: </span><span class="si">{</span><span class="n">obj_mean</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="FMQA-%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E5%AE%9F%E8%A3%85">FMQA のプログラム実装<a class="anchor-link" href="#FMQA-%E3%81%AE%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E5%AE%9F%E8%A3%85">¶</a></h2>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E5%AD%A6%E7%BF%92">機械学習によるモデルの学習<a class="anchor-link" href="#%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E5%AD%A6%E7%BF%92">¶</a></h3><p>FMQA のうち、機械学習によりモデルの最適なパラメータを学習する部分のプログラム実装を行います。まず、Factorization Machine によるモデルを表す <code>TorchFM</code> クラスを PyTorch を用いて定義します。Factorization Machine は以下の式で表されます。</p>
-<p>$$
-\begin{aligned}
-  f(\boldsymbol{x} | \boldsymbol{w}, \boldsymbol{v}) &amp;= 
-  \underset{\color{red}{\mathtt{out\_linear}}}{\underline{ w_0 + \sum_{i=1}^d w_i x_i} } + \underset{\color{red}{\mathtt{out\_quadratic}}}{\underline{\frac{1}{2}
-  \left[\underset{\color{red}{\mathtt{out\_1}}}{\underline{ \sum_{f=1}^k\left(\sum_{i=1}^d v_{i f} x_i\right)^2 }} - \underset{\color{red}{\mathtt{out\_2}}}{\underline{ \sum_{f=1}^k\sum_{i=1}^d v_{i f}^2 x_i^2 }} \right] }}
-\end{aligned}
-$$</p>
-<p>このモデルの入力 $x$ はブラックボックス関数の入力と同じ長さ $d$ のベクトルであり、パラメータは以下の 3 種類です。</p>
-<ul>
-<li>$v$: $d\times k$ の 2 次元配列</li>
-<li>$w$: 長さ $d$ の 1 次元ベクトル</li>
-<li>$w_0$: スカラー</li>
-</ul>
-<p>ハイパーパラメータは $k$ のみで、これは $d$ 以下の正の整数で与えます。</p>
-<p>以下で定義する <code>TorchFM</code> クラスは <code>torch.nn.Module</code> を継承しており、入力ベクトル $x$ のサイズ $d$ とハイパーパラメータ $k$ から構築されます。ハイパーパラメータ $k$ はモデルのパラメータ数を制御するためのもので、大きくするほどパラメータは多くなり精度が向上しますが、一方で過学習が起こりやすくなる傾向があります。</p>
-<p><code>TorchFM</code> クラスはモデルのパラメータの $v$, $w$, $w_0$ をアトリビュートに持ち、学習を進めることによってこれらのパラメータを更新します。また、<code>forward</code> メソッドは入力 $x$ から $y$ の推定値を上式に従って出力します。パラメータ $v$, $w$, $w_0$ はイジングマシンによる最適化を行うときに必要なので、これらを出力する関数 <code>get_parameters</code> も定義しておきます。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
-
-<span class="c1"># 乱数シードの固定</span>
-<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TorchFM</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""モデルを構築する</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            d (int): 入力ベクトルのサイズ</span>
-<span class="sd">            k (int): パラメータ k</span>
-<span class="sd">        """</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((</span><span class="n">d</span><span class="p">,),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">w0</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">((),</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""入力 x を受け取って y の推定値を出力する</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            x (torch.Tensor): (データ数 × d) の 2 次元 tensor</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            torch.Tensor: y の推定値 の 1次元 tensor (サイズはデータ数)</span>
-<span class="sd">        """</span>
-        <span class="n">out_linear</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span>
-
-        <span class="n">out_1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_2</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">out_quadratic</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span>
-
-        <span class="n">out</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="n">out_quadratic</span>
-        <span class="k">return</span> <span class="n">out</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""パラメータ v, w, w0 を出力する"""</span>
-        <span class="n">np_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="n">np_w0</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w0</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">np_v</span><span class="p">,</span> <span class="n">np_w</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np_w0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>次に、<code>TorchFM</code> クラスの機械学習を行う関数 <code>train()</code> を定義します。入力は教師データ $x, y$ と <code>TorchFM</code> モデルのインスタンスです。<code>train()</code> 関数を呼ぶことで <code>TorchFM</code> のパラメータの学習が行われます。</p>
-<p>一般的な機械学習と同様に、教師データを学習データと検証データに分割し、学習データを用いてパラメータの最適化、検証データを用いて学習中のモデル検証を行います。エポックごとにモデルの検証を行い、検証データに対して最も予測精度の高かったエポックにおけるパラメータを保存して、これを学習後のモデルとします。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">TensorDataset</span><span class="p">,</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm.auto</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span><span class="p">,</span> <span class="n">trange</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span>
-    <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-    <span class="n">model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">,</span>
-    <span class="n">epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span>
-    <span class="n">lr</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""FM モデルの学習を行う</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        x (np.ndarray): 学習データ (入力ベクトル)</span>
-<span class="sd">        y (np.ndarray): 学習データ (出力値)</span>
-<span class="sd">        model (TorchFM): TorchFM モデル</span>
-<span class="sd">        epochs (int): イテレーション数</span>
-<span class="sd">        lr (float): 学習率</span>
-<span class="sd">    """</span>
-
-    <span class="c1"># モデルの最適化関数</span>
-    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">([</span><span class="n">model</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">w0</span><span class="p">],</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">)</span>
-    <span class="c1"># 損失関数</span>
-    <span class="n">loss_func</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
-
-    <span class="c1"># データセットの用意</span>
-    <span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">(),</span>
-    <span class="p">)</span>
-    <span class="n">dataset</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x_tensor</span><span class="p">,</span> <span class="n">y_tensor</span><span class="p">)</span>
-    <span class="n">train_set</span><span class="p">,</span> <span class="n">valid_set</span> <span class="o">=</span> <span class="n">random_split</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>
-    <span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">valid_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">valid_set</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="c1"># 学習の実行</span>
-    <span class="n">min_loss</span> <span class="o">=</span> <span class="mf">1e18</span>  <span class="c1"># 損失関数の最小値を保存</span>
-    <span class="n">best_state</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>  <span class="c1"># モデルの最も良いパラメータを保存</span>
-
-    <span class="c1"># `range` の代わりに `tqdm` モジュールを用いて進捗を表示</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">epochs</span><span class="p">,</span> <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-        <span class="c1"># 学習フェイズ</span>
-        <span class="k">for</span> <span class="n">x_train</span><span class="p">,</span> <span class="n">y_train</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-            <span class="n">pred_y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_train</span><span class="p">)</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">pred_y</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-
-        <span class="c1"># 検証フェイズ</span>
-        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-            <span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="k">for</span> <span class="n">x_valid</span><span class="p">,</span> <span class="n">y_valid</span> <span class="ow">in</span> <span class="n">valid_loader</span><span class="p">:</span>
-                <span class="n">out_valid</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x_valid</span><span class="p">)</span>
-                <span class="n">loss</span> <span class="o">+=</span> <span class="n">loss_func</span><span class="p">(</span><span class="n">out_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">loss</span> <span class="o">&lt;</span> <span class="n">min_loss</span><span class="p">:</span>
-                <span class="c1"># 損失関数の値が更新されたらパラメータを保存</span>
-                <span class="n">best_state</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">())</span>
-                <span class="n">min_loss</span> <span class="o">=</span> <span class="n">loss</span>
-
-    <span class="c1"># モデルを学習済みパラメータで更新</span>
-    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">best_state</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Amplify-%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E6%9C%80%E5%B0%8F%E5%8C%96">Amplify によるモデルの最小化<a class="anchor-link" href="#Amplify-%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E6%9C%80%E5%B0%8F%E5%8C%96">¶</a></h3><p>次に、推論された機械学習モデルの最小化を行う <code>anneal</code> 関数の実装を行います。入力は学習後のモデル <code>TorchFM</code> クラス、出力はモデルを最小化するようなベクトル $x$ です。</p>
-<p>先ほど学習した <code>TorchFM</code> クラスのモデルに対応する以下の最適化問題を解くことで、推論されたモデルを最小化するような入力 $x$ を求めます。</p>
-<p>$$
-  \underset{x}{\mathrm{argmin}} \quad 
-  \underset{\color{red}{\mathtt{out\_linear}}}{\underline{ w_0 + \sum_{i=1}^d w_i x_i} } + \underset{\color{red}{\mathtt{out\_quadratic}}}{\underline{\frac{1}{2}
-  \left[\underset{\color{red}{\mathtt{out\_1}}}{\underline{ \sum_{f=1}^k\left(\sum_{i=1}^d v_{i f} x_i\right)^2 }} - \underset{\color{red}{\mathtt{out\_2}}}{\underline{ \sum_{f=1}^k\sum_{i=1}^d v_{i f}^2 x_i^2 }} \right] }}
-$$</p>
-<p>この最適化問題において決定変数は $x$ です。これはブラックボックス関数への入力ベクトルと同じく、長さ $d$ の 1 次元バイナリ変数ベクトルです。また、学習課程ではパラメータ（最適化の対象であった機械学習モデルの重みやバイアス）であった $v$, $w$, $w_0$ はここでは定数です。</p>
-<p>与えられたモデルに対して Amplify で最適化を実行する <code>anneal</code> 関数を以下のように定義します。<code>anneal</code> 関数では <code>VariableGenerator</code> を用いて長さ $d$ の 1 次元バイナリ変数ベクトル <code>x</code> を作成し、バイナリ変数配列 $x$ と <code>TorchFM</code> クラスから取得した $v$, $w$, $w_0$ を用いて、Factorization Machine の式に従い最適化対象の目的関数を作成します。</p>
-<p>構築化した最適化モデルと先に定義したソルバークライアント (<code>AmplifyAEClient</code>) を使用して、目的関数の最小化を実行します。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">amplify</span><span class="w"> </span><span class="kn">import</span> <span class="n">VariableGenerator</span><span class="p">,</span> <span class="n">Model</span><span class="p">,</span> <span class="n">solve</span><span class="p">,</span> <span class="n">Poly</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">timedelta</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">anneal</span><span class="p">(</span><span class="n">torch_model</span><span class="p">:</span> <span class="n">TorchFM</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""FM モデルを受け取り、それらのパラメータにより記述される FM モデルの最小値を与える x を求める"""</span>
-
-    <span class="c1"># 長さ d のバイナリ変数の配列を作成</span>
-    <span class="n">gen</span> <span class="o">=</span> <span class="n">VariableGenerator</span><span class="p">()</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">gen</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="s2">"Binary"</span><span class="p">,</span> <span class="n">torch_model</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
-
-    <span class="c1"># TorchFM からパラメータ v, w, w0 を取得</span>
-    <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">w0</span> <span class="o">=</span> <span class="n">torch_model</span><span class="o">.</span><span class="n">get_parameters</span><span class="p">()</span>
-
-    <span class="c1"># 目的関数を作成</span>
-    <span class="n">out_linear</span> <span class="o">=</span> <span class="n">w0</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">out_1</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># type: ignore</span>
-    <span class="n">out_2</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="n">objective</span><span class="p">:</span> <span class="n">Poly</span> <span class="o">=</span> <span class="n">out_linear</span> <span class="o">+</span> <span class="p">(</span><span class="n">out_1</span> <span class="o">-</span> <span class="n">out_2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-
-    <span class="c1"># 組合せ最適化モデルを構築</span>
-    <span class="n">amplify_model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">objective</span><span class="p">)</span>
-
-    <span class="c1"># 最小化を実行</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">amplify_model</span><span class="p">,</span> <span class="n">client</span><span class="p">)</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">solutions</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"No solution was found."</span><span class="p">)</span>
-
-    <span class="c1"># モデルを最小化する入力ベクトルを返却</span>
-    <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>以上によりFMQA の中核である、機械学習を行う <code>train</code> 関数と最適化を行う <code>anneal</code> 関数を定義しました。これらを用いて実際に FMQA を実行します。ブラックボックス最適化の対象となるブラックボックス関数（実験やシミュレーションに対応）は、既に上記で定義した <code>blackbox_func</code> を用います。この関数は $0$ または $1$ からなる長さ $d = 100$ の NumPy 一次元バイナリベクトルを受け取り臨界温度の負値を返却します。</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E5%88%9D%E6%9C%9F%E6%95%99%E5%B8%AB%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">初期教師データの作成<a class="anchor-link" href="#%E5%88%9D%E6%9C%9F%E6%95%99%E5%B8%AB%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">¶</a></h3><p>次に、入力ベクトル $\boldsymbol{x}$ に対してブラックボックス関数 $y = f(\boldsymbol{x})$ を評価することで、$N_0$ 個の初期教師データを作成します。通常、 ブラックボックス関数はシミュレーションや実験の結果に相当するため、過去のデータ等を用いて初期教師データを作成することも可能です。</p>
-<p>今回は、以下のようにランダムな $N_0$ 個の入力ベクトル $x$ を用いて初期教師データを作成する <code>init_training_data</code> 関数を定義します。この関数は、ブラックボックス関数 <code>blackbox_func</code> と初期教師データの数 $N_0$ を受け取り、初期教師データとして $N_0$ 個の入力ベクトル $\boldsymbol{x}$ と対応する出力 $y$ を返します。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">init_training_data</span><span class="p">(</span><span class="n">d</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n0</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""n0 組の初期教師データを作成する"""</span>
-    <span class="k">assert</span> <span class="n">n0</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="o">**</span><span class="n">d</span>
-
-    <span class="c1"># n0 個の 長さ d の入力値を乱数を用いて作成</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
-
-    <span class="c1"># 入力値の重複が発生していたらランダムに値を変更して回避する</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="k">while</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n0</span><span class="p">:</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n0</span> <span class="o">-</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">d</span><span class="p">))))</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-    <span class="c1"># blackbox 関数を評価して入力値に対応する n0 個の出力を得る</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n0</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n0</span><span class="p">):</span>
-        <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
-
-    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
-
-
-<span class="n">N0</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># 初期教師データの数</span>
-<span class="n">x_init</span><span class="p">,</span> <span class="n">y_init</span> <span class="o">=</span> <span class="n">init_training_data</span><span class="p">(</span><span class="n">num_materials</span><span class="p">,</span> <span class="n">N0</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$N_0$ 組の初期教師データ（入力100要素、出力1要素の10組）が作成できました。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">x_init</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y_init</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="FMQA-%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB%E3%81%AE%E5%AE%9F%E8%A1%8C">FMQA サイクルの実行<a class="anchor-link" href="#FMQA-%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB%E3%81%AE%E5%AE%9F%E8%A1%8C">¶</a></h2><p>上で作成した $N_0$ 組のデータを初期学習データとして、FMQA のサイクルを実行します。</p>
-<p>1 回のサイクルごとに以下の操作を行います。</p>
-<ol>
-<li>モデルの学習<ul>
-<li><code>TorchFM</code> クラスのモデルを構築し初期教師データ <code>x = x_init</code>, <code>y = y_init</code> とモデルに対して <code>train</code> 関数を呼ぶことで学習を行う</li>
-</ul>
-</li>
-<li>モデルの最小化<ul>
-<li><code>anneal</code> 関数に<code>TorchModel</code> クラスの学習済みモデルを渡すことでモデルを最小化する $\hat{x}$ を得る</li>
-<li>$\hat{x}$ が既に教師データ <code>x</code> に含まれている場合は $\hat{x}$ の一部を変更して教師データが重複しないようにする</li>
-</ul>
-</li>
-<li>モデルの評価<ul>
-<li>$\hat{x}$ をブラックボックス関数に入力し出力 $\hat{y}$ を得る</li>
-<li>$\hat{x}$ と $\hat{y}$ をそれぞれ教師データ <code>x</code> および <code>y</code> に追加する</li>
-</ul>
-</li>
-</ol>
-<p>上記を実行する実装の例は次の通りです。実行にはおよそ10分程度の計算時間を要するため、出力例を<a href="#execution_example">サンプルコード実行例</a>に示します。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># FMQA サイクルの実行回数</span>
+<span class="c1"># 初期教師データの数</span>
+<span class="n">N0</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="c1"># FMQA のサイクル実行回数</span>
 <span class="n">N</span> <span class="o">=</span> <span class="mi">40</span>
 
-<span class="c1"># 教師データの初期化</span>
-<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x_init</span><span class="p">,</span> <span class="n">y_init</span>
+<span class="c1"># FMQA を実行する Optimizer を構築</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Optimizer</span><span class="p">(</span>
+    <span class="n">blackbox</span><span class="o">=</span><span class="n">supercon_blackbox</span><span class="p">,</span>
+    <span class="n">trainer</span><span class="o">=</span><span class="n">FMTrainer</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">),</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+<span class="p">)</span>
 
-<span class="c1"># N - N0 回のイテレーションを実行</span>
-<span class="c1"># `range` の代わりに `tqdm` モジュールを用いて進捗を表示</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
-    <span class="c1"># 機械学習モデルの作成</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">TorchFM</span><span class="p">(</span><span class="n">d</span><span class="o">=</span><span class="n">num_materials</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="c1"># 初期教師データとして N0 組のランダムな入力とその目的関数値を追加</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">add_random_training_data</span><span class="p">(</span><span class="n">num_data</span><span class="o">=</span><span class="n">N0</span><span class="p">)</span>
 
-    <span class="c1"># モデルの学習の実行</span>
-    <span class="n">train</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># 学習済みの最小値を与える入力ベクトルの値を取得</span>
-    <span class="n">x_hat</span> <span class="o">=</span> <span class="n">anneal</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
-
-    <span class="c1"># x_hat が重複しないようにする</span>
-    <span class="k">while</span> <span class="p">(</span><span class="n">x_hat</span> <span class="o">==</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-        <span class="n">flip_idx</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_materials</span><span class="p">))</span>
-        <span class="n">x_hat</span><span class="p">[</span><span class="n">flip_idx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">x_hat</span><span class="p">[</span><span class="n">flip_idx</span><span class="p">]</span>
-
-    <span class="c1"># 推定された入力ベクトルを用いてブラックボックス関数を評価</span>
-    <span class="n">y_hat</span> <span class="o">=</span> <span class="n">blackbox_func</span><span class="p">(</span><span class="n">x_hat</span><span class="p">)</span>
-
-    <span class="c1"># 評価した値をデータセットに追加</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x_hat</span><span class="p">))</span>
-    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">y_hat</span><span class="p">)</span>
-
-    <span class="n">tqdm</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FMQA cycle </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: found y = </span><span class="si">{</span><span class="n">y_hat</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">; current best = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="c1"># FMQA のサイクルを N 回実行</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">num_iterations</span><span class="o">=</span><span class="n">N</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8385,7 +8190,8 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>上のセルの実行後、<code>x</code> と <code>y</code> には $N_0 + N = 50$ 回のブラックボックス関数の評価における入力および出力が保存されています。</p>
+<p>上のセルの実行後、<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/reference/generated/amplify_bbopt.Optimizer.html#amplify_bbopt.Optimizer.training_data"><code>optimizer.training_data</code></a> 属性には、$N_0 + N = 50$ 回のブラックボックス関数の評価における入力および出力が保存されています。実行には 1 分程度の計算時間を要するため、実行結果の例を<a href="#execution_example">サンプルコード実行例</a>に示します。</p>
+<p><a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/result.html#id2"><code>optimizer.best</code></a> 属性からは、目的関数値の最小値を与える入力とその値が得られます。次のセルでは、得られた最良の配合量とその臨界温度を表示します。</p>
 </div>
 </div>
 </div>
@@ -8397,91 +8203,231 @@ $$</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>以下のようにしてブラックボックス関数の評価の最小値を与える入力とその値が得られます。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">min_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best x = </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best y = </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%E8%A9%95%E4%BE%A1%E5%80%A4%E3%81%AE%E6%8E%A8%E7%A7%BB">評価値の推移<a class="anchor-link" href="#%E8%A9%95%E4%BE%A1%E5%80%A4%E3%81%AE%E6%8E%A8%E7%A7%BB">¶</a></h3><p>以下に$N_0$ 個の初期教師データと $N$ 回の FMQA サイクルで最適化された評価値の推移をプロットします。初期教師データを青色で、FMQA サイクルによって得られた評価値を赤色で示します。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 評価した配合量と臨界温度。目的関数値の符号を戻す</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">training_data</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="n">tc_history</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">training_data</span><span class="o">.</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
 
-<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">()</span>
-<span class="c1"># 初期教師データ生成のブラックボックス関数の評価値</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">N0</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="c1"># FMQA サイクルのブラックボックス関数の評価値</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">N0</span><span class="p">,</span> <span class="n">N0</span> <span class="o">+</span> <span class="n">N</span><span class="p">),</span>
-    <span class="n">y</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
-    <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="c1"># 目的関数最小値の更新履歴</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-    <span class="nb">range</span><span class="p">(</span><span class="n">N0</span> <span class="o">+</span> <span class="n">N</span><span class="p">),</span>
-    <span class="p">[</span><span class="n">y</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N0</span> <span class="o">+</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)],</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"number of iterations"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"f(x)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">labelsize</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">composition_label</span><span class="p">(</span><span class="n">amounts</span><span class="p">:</span> <span class="n">npt</span><span class="o">.</span><span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""配合量を Ti2Nb3 のような文字列にする。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        amounts: 各元素の配合量</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        配合量を表す文字列</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">e</span><span class="si">}{</span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">elements</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">amounts</span><span class="p">),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+
+<span class="n">best_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">optimizer</span><span class="o">.</span><span class="n">best</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">"x"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best composition: </span><span class="si">{</span><span class="n">composition_label</span><span class="p">(</span><span class="n">best_x</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Critical temperature: </span><span class="si">{</span><span class="n">tc_history</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Average valence electrons: </span><span class="si">{</span><span class="n">average_valence</span><span class="p">(</span><span class="n">best_x</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%81%AE%E6%8E%A8%E7%A7%BB">臨界温度の推移<a class="anchor-link" href="#%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6%E3%81%AE%E6%8E%A8%E7%A7%BB">¶</a></h3><p>評価ごとの臨界温度をプロットします。初期教師データを青色で、FMQA サイクルで評価した値を赤色で、それまでの最大値を黒色の線で示します。灰色の破線は、ランダムに 50 回評価したときの最大値です。各点にマウスカーソルを合わせると、その配合量を確認できます。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span>
+
+<span class="n">evals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N0</span> <span class="o">+</span> <span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">composition_label</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">x</span><span class="p">]</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+<span class="c1"># 初期教師データの区間を網掛けで示す</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_vrect</span><span class="p">(</span><span class="n">x0</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">x1</span><span class="o">=</span><span class="n">N0</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">fillcolor</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">line_width</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"initial training data"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"FMQA cycle"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">evals</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">accumulate</span><span class="p">(</span><span class="n">tc_history</span><span class="p">),</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+    <span class="n">line_color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span>
+    <span class="n">line_shape</span><span class="o">=</span><span class="s2">"hv"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"best so far"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_hline</span><span class="p">(</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">random_tc</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span>
+    <span class="n">line_dash</span><span class="o">=</span><span class="s2">"dash"</span><span class="p">,</span>
+    <span class="n">line_color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span>
+    <span class="n">annotation_text</span><span class="o">=</span><span class="s2">"best of 50 random samples"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"black-box function evaluations"</span><span class="p">,</span>
+    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"critical temperature [K]"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%E7%B5%90%E6%9E%9C%E3%81%AE%E8%80%83%E5%AF%9F">結果の考察<a class="anchor-link" href="#%E7%B5%90%E6%9E%9C%E3%81%AE%E8%80%83%E5%AF%9F">¶</a></h2><h3 id="%E5%85%A8%E6%8E%A2%E7%B4%A2%E3%81%AE%E7%B5%90%E6%9E%9C%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83">全探索の結果との比較<a class="anchor-link" href="#%E5%85%A8%E6%8E%A2%E7%B4%A2%E3%81%AE%E7%B5%90%E6%9E%9C%E3%81%A8%E3%81%AE%E6%AF%94%E8%BC%83">¶</a></h3><p>本サンプルコードの臨界温度モデルは計算が軽いため、約 195 万通りの配合量の組み合わせをすべて評価できます。実際の実験やシミュレーションでは不可能な検証ですが、ここでは FMQA の解の質を確かめるために、全探索します。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># すべての配合量の組み合わせ約 195 万通りを評価</span>
+<span class="n">all_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">indices</span><span class="p">((</span><span class="mi">5</span><span class="p">,)</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">elements</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+<span class="c1"># すべての配合量が 0 の組み合わせは合金にならないため除く</span>
+<span class="n">all_x</span> <span class="o">=</span> <span class="n">all_x</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="n">all_tc</span> <span class="o">=</span> <span class="n">critical_temperature</span><span class="p">(</span><span class="n">all_x</span><span class="p">)</span>
+
+<span class="n">best_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">all_tc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Global best composition: </span><span class="si">{</span><span class="n">composition_label</span><span class="p">(</span><span class="n">all_x</span><span class="p">[</span><span class="n">best_index</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Global best critical temperature: </span><span class="si">{</span><span class="n">all_tc</span><span class="p">[</span><span class="n">best_index</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mean critical temperature over all compositions: </span><span class="si">{</span><span class="n">all_tc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> K"</span><span class="p">)</span>
+
+<span class="c1"># FMQA の最良値を上回る配合量の組み合わせの割合</span>
+<span class="n">ratio</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">all_tc</span> <span class="o">&gt;</span> <span class="n">tc_history</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"FMQA best is in the top </span><span class="si">{</span><span class="n">ratio</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> % of all compositions"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>FMQA は 50 回の評価で、配合量の組み合わせ全体の上位数 % に入る組成を見つけます。全探索の最大値には届かないことが多いものの、ランダムに 50 回評価した場合の最大値を上回る結果が得られます。ただし、Amplify AE の解には完全な再現性がないため、具体的な値は実行ごとに変わります。</p>
+<h3 id="%E5%B9%B3%E5%9D%87%E3%81%AE%E4%BE%A1%E9%9B%BB%E5%AD%90%E6%95%B0%E3%81%A8%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6">平均の価電子数と臨界温度<a class="anchor-link" href="#%E5%B9%B3%E5%9D%87%E3%81%AE%E4%BE%A1%E9%9B%BB%E5%AD%90%E6%95%B0%E3%81%A8%E8%87%A8%E7%95%8C%E6%B8%A9%E5%BA%A6">¶</a></h3><p>次に、評価した組成を、平均の価電子数と臨界温度の関係で示します。灰色の点は、配合量の組み合わせ全体からランダムに選んだ 20,000 点です。臨界温度が高い組成はごく少ないため、この 20,000 点にはほとんど含まれません。そこで、全探索で得た臨界温度の最大値を、平均の価電子数ごとに灰色の線で示します。FMQA の点は灰色の点より上に出ることがありますが、灰色の線を超えることはありません。</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 配合量の組み合わせ全体から背景用に 20,000 点を選ぶ</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">all_x</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># 平均の価電子数ごとに、全探索で得た臨界温度の最大値を求める</span>
+<span class="n">all_vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">average_valence</span><span class="p">(</span><span class="n">all_x</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">envelope_vec</span><span class="p">,</span> <span class="n">inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">all_vec</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">envelope_tc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">envelope_vec</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">envelope_tc</span><span class="p">,</span> <span class="n">inverse</span><span class="p">,</span> <span class="n">all_tc</span><span class="p">)</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">all_x</span><span class="p">[</span><span class="n">sample</span><span class="p">]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">all_tc</span><span class="p">[</span><span class="n">sample</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"lightgray"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"all compositions (sample)"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">envelope_vec</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">envelope_tc</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+    <span class="n">line</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"gray"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"max over all compositions"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">x</span><span class="p">[:</span><span class="n">N0</span><span class="p">]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"blue"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"initial training data"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[:</span><span class="n">N0</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">average_valence</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">N0</span><span class="p">:]),</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">tc_history</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+    <span class="n">mode</span><span class="o">=</span><span class="s2">"markers"</span><span class="p">,</span>
+    <span class="n">marker_color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"FMQA cycle"</span><span class="p">,</span>
+    <span class="n">text</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="n">N0</span><span class="p">:],</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span>
+    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">"average valence electrons"</span><span class="p">,</span>
+    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">"critical temperature [K]"</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span>
+    <span class="n">height</span><span class="o">=</span><span class="mi">450</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>灰色の線から、臨界温度は平均の価電子数が 4.7 付近と 6.5 付近で高く、5.9 付近で低いことが分かります。これは、臨界温度モデルに組み込んだ Matthias 則の傾向です。FMQA の点（赤色）は、典型的には平均の価電子数が 4.7 付近に集まります。FMQA はこの臨界温度モデルの式を知らず、評価結果だけからサロゲートモデルを学習します。それでも、臨界温度が高くなる平均の価電子数の範囲を見つけ、その範囲の組成を集中して評価したことになります。</p>
+<p>一方、全探索で最大値を示した組成の平均価電子数は 6.5 付近です。この範囲に含まれる組成はごくわずかなため、50 回の評価では見出されない傾向があります。評価回数を増やすことで、こうした組成も探索できる可能性があります。</p>
+<h2 id="%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E7%99%BA%E5%B1%95">まとめと発展<a class="anchor-link" href="#%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E7%99%BA%E5%B1%95">¶</a></h2><p>本サンプルコードでは、9 種類の金属元素の配合量を整数の決定変数とし、Amplify-BBOpt を用いた FMQA で臨界温度の高い合金の組成を探索しました。FMQA は約 195 万通りの配合量の組み合わせのうち 50 回だけを評価し、ランダムな探索より臨界温度の高い組成を見つけました。</p>
+<p>本サンプルコードは、次のように発展させることができます。</p>
+<ul>
+<li>評価方法を置き換える。<code>critical_temperature()</code> を、第一原理計算などのシミュレーションや、実験の測定結果に置き換えます。ブラックボックス関数を差し替えるだけで、FMQA の部分はそのまま使えます。</li>
+<li>探索範囲を変える。候補の元素を増やしたり、配合量の上限を変えたりします。<code>elements</code> などの配列と <code>IntegerVariable</code> の範囲を変更します。</li>
+<li>制約を加える。配合量の合計を一定にする、特定の元素の配合量に上限を設けるといった条件を、Amplify-BBOpt の制約として与えます。詳しくは、ドキュメントの「<a href="https://amplify.fixstars.com/ja/docs/amplify-bbopt/v1/constraint.html">制約条件</a>」を参照してください。</li>
+</ul>
 </div>
 </div>
 </div>
@@ -8493,8 +8439,8 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="execution_example"></a></p>
-<h3 id="%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">サンプルコード実行例<a class="anchor-link" href="#%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">¶</a></h3><p>一般的に、Fixstars Amplify AE で採用されているヒューリスティクスというアルゴリズムの原理上、得られる解に完全な再現性はありませんが、本サンプルコードを実行した際に得られる、典型的な出力結果を以下に示します。</p>
-<p><img alt="history" src="../figures/fmqa_1_supercon/fmqa_1_supercon_history.png"/></p>
+<h3 id="%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">サンプルコード実行例<a class="anchor-link" href="#%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%89%E5%AE%9F%E8%A1%8C%E4%BE%8B">¶</a></h3><p>Fixstars Amplify AE による探索の結果は実行ごとに変わり得るため、得られる解に完全な再現性はありません。典型的には、臨界温度の最大値が FMQA サイクルとともに更新されていきます。本サンプルコードを実行した際に得られる出力結果の例を以下に示します。</p>
+<p><img alt="臨界温度の推移のグラフ" src="../figures/fmqa_1_supercon/fmqa_1_supercon_history.png"/></p>
 </div>
 </div>
 </div>

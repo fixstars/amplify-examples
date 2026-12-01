@@ -2,9 +2,10 @@
 # A class to generate an aerofoil profile based on Joukowski transform.
 # Original intension is to use this with lbm.Solver class.
 
+import math
+
 import matplotlib.pyplot as plt
 import numpy as np
-import math
 import pandas as pd
 
 pd.set_option("display.max_columns", 50)

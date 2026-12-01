@@ -38,6 +38,7 @@
 # For related materials see http://physics.weber.edu/schroeder/fluids
 
 import time
+
 import matplotlib.pyplot as plt
 import numpy as np
 
