@@ -4,12 +4,19 @@ channels:
 dependencies:
   - python=3.11
   - appmode
+  # nglview handles widget messages on a background thread, and ipykernel<7.4.0
+  # raises LookupError for shell_parent there. When nglview stops handling
+  # messages on a background thread, remove this and the bound in pyproject.toml.
+  - ipykernel>=7.4.0
   - traitlets<5.10.0
+  # nglview 3.1.4 imports pkg_resources, and setuptools 82 removed it.
+  # When nglview stops importing pkg_resources, remove this and the bound in pyproject.toml.
+  - setuptools<82
   - pip
   - pip:
       - ase>=3.29.0
       - clease>=1.2.0
-      - nglview>=4.0.1
+      - nglview==3.1.4
       - amplify>=1.7.3
       - amplify-bbopt>=1.3.0
       - japanmap

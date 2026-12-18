@@ -1,0 +1,12 @@
+#!/bin/bash -eu
+
+mkdir -p "$HOME/.ipython/profile_default/startup"
+cat <<'PY' > "$HOME/.ipython/profile_default/startup/00-suppress-nglview-warning.py"
+import warnings
+
+warnings.filterwarnings(
+    "ignore",
+    message="pkg_resources is deprecated",
+    category=UserWarning,
+)
+PY
